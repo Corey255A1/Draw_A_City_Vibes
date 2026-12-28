@@ -116,6 +116,9 @@ async function start() {
     (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {});
   });
 
+  // Only offered where the browser can do it.
+  navigator.xr?.isSessionSupported('immersive-ar').then((ok) => { $('#btn-ar').hidden = !ok; }, () => {});
+
   // --- saved creations ----------------------------------------------------
   let store: Awaited<ReturnType<typeof openStore>>;
   try {

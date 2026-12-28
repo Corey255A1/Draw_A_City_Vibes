@@ -1,5 +1,5 @@
 import {
-  Color3, DirectionalLight, Engine, HemisphericLight, PointerEventTypes, Scene, SceneInstrumentation, ShadowGenerator, Vector3,
+  Color3, Color4, DirectionalLight, Engine, HemisphericLight, Plane, PointerEventTypes, Scene, SceneInstrumentation, ShadowGenerator, Vector3,
   type AbstractMesh,
 } from '@babylonjs/core';
 import { loadTemplate } from '../shared/loadTemplate';
@@ -8,6 +8,7 @@ import { VEHICLE_IDS, type Creation, type VehicleId } from '../shared/types';
 import { VehicleFactory, type VehicleModel } from '../vehicles/VehicleFactory';
 import { Ambient } from './Ambient';
 import { CityAudio } from './Audio';
+import { AIRPORT, CITY_X, CITY_Z, MEADOW } from './Layout';
 import { CameraRig, type CameraMode, type FollowTarget } from './CameraRig';
 import { Fx } from './Fx';
 import { Kit, cityMaterials } from './Kit';
@@ -32,7 +33,13 @@ interface Actor {
   drop: number; landed: boolean; status: string; banner: { mesh: AbstractMesh; dispose(): void } | null; bannerT: number; seed: number;
   /** Hop from where a driver let go to where it carries on. */
   glide: { from: Pose; t: number; T: number; up: number } | null;
+  /** Rising out of a real sheet of paper (AR), then flying into the city. */
+  emerge: (Origin & { t: number; size: number }) | null;
 }
+
+/** A sheet lying in the room, in city units. */
+export interface Origin { x: number; y: number; z: number; yaw: number; width: number }
+const RISE = 1.8, FLY = 2.4;
 
 const LENGTH: Record<VehicleId, number> = { car: 3.3, truck: 5.2, bus: 6.2, plane: 6.5, heli: 5, balloon: 4 };
 const PALETTES = [
@@ -60,6 +67,10 @@ export class City {
   private driving = new Map<string, { beh: DriveBehavior; quiet: number }>(); private split!: SplitView; private driveWorld!: DriveWorld;
   private rig!: CameraRig; private world!: WorldInfo; private people!: People; private ambient!: Ambient; private fx!: Fx; private audio = new CityAudio();
   private env!: Env; private air!: Airspace; private port = new Airport(); private shadows: ShadowGenerator | null = null; private factory!: VehicleFactory;
+  private origins = new Map<string, Origin>();
+  private ar = false;
+  /** The part of the world that AR mode shows: the town, its airport, the meadow and a bit of beach. */
+  readonly board = { x0: MEADOW.x - MEADOW.r - 4, x1: CITY_X + 12, z0: -CITY_Z - 34, z1: AIRPORT.runwayZ + 14 };
   private followId: string | null = null; private tourIx = 0; private instr: SceneInstrumentation; private sun: DirectionalLight | null = null; private slow = 0; private uptime = 0; private sharp = 1; private onResize = () => this.engine.resize();
 
   private constructor(readonly engine: Engine, private rng: Rng, private quality: 'high' | 'low') {
@@ -160,7 +171,7 @@ export class City {
     for (const m of model.meshes) { m.isPickable = false; m.receiveShadows = true; this.shadows?.addShadowCaster(m, false); }
     const beh = this.behavior(a.id, a.vehicle, arrive ? { x: 0, z: -21 } : undefined);
     let seed = 0; for (const c of a.id) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
-    const actor: Actor = { ...a, model, beh, drop: arrive ? 0 : DROP_END, landed: !arrive, status: '', banner: null, bannerT: 0, seed, glide: null };
+    const actor: Actor = { ...a, model, beh, drop: arrive ? 0 : DROP_END, landed: !arrive, status: '', banner: null, bannerT: 0, seed, glide: null, emerge: null };
     if (arrive) beh.hold = true;
     this.actors.set(a.id, actor);
     this.pose(actor, 0);
@@ -175,10 +186,20 @@ export class City {
       await this.factory.preload([c.vehicle]);
       const texture = await this.texture(c.textureUrl);
       if (!this.pending.has(c.id)) return;            // removed while loading
+      const origin = opts.arrive ? this.origins.get(c.id) : undefined;
+      this.origins.delete(c.id);
       const a = this.spawn({ id: c.id, vehicle: c.vehicle, name: c.name, ambient: false }, texture, !!opts.arrive);
       this.order.push(c.id);
+      if (origin) this.startEmerging(a, origin);
       if (opts.arrive) { a.bannerT = 9; this.follow(c.id); }
     } finally { this.pending.delete(c.id); }
+  }
+  /** When this creation arrives, have it rise out of a sheet in the room instead of dropping in. */
+  emergeFrom(id: string, origin: Origin): void { this.origins.set(id, origin); }
+  private startEmerging(a: Actor, o: Origin) {
+    a.drop = DROP_END; a.landed = true; a.beh.hold = true;
+    a.emerge = { ...o, t: 0, size: clamp((o.width * 0.75) / LENGTH[a.vehicle], 0.2, 80) };
+    this.pose(a, 0);
   }
   /** Decode first so vehicles never appear unpainted; phones get a smaller copy. */
   private async texture(url: string): Promise<string | HTMLCanvasElement> {
@@ -213,7 +234,7 @@ export class City {
     if (!a || a.ambient) return false;
     if (d) { d.beh.input = input; d.quiet = 0; return true; }
     const from = { ...a.beh.pose };
-    a.beh.dispose(); a.drop = DROP_END; a.landed = true; a.glide = null;
+    a.beh.dispose(); a.drop = DROP_END; a.landed = true; a.glide = null; a.emerge = null;
     const beh = new DriveBehavior(this.env, this.driveWorld, id, a.vehicle, from); beh.input = input;
     a.beh = beh; this.driving.set(id, { beh, quiet: 0 });
     this.follow(id); this.driversChanged();
@@ -230,7 +251,7 @@ export class City {
     this.driversChanged();
   }
   private driversChanged() {
-    const ids = this.drivers; this.split.set(ids); this.rig.setKeys(!ids.length);
+    const ids = this.drivers; if (!this.ar) this.split.set(ids); this.rig.setKeys(!ids.length);
     if (ids.length && !ids.includes(this.followId ?? '')) this.follow(ids[0]);
     this.emit('drivers', ids);
   }
@@ -238,7 +259,7 @@ export class City {
   private others(id: string): Ball[] {
     const out: Ball[] = [];
     for (const a of this.actors.values()) {
-      if (a.id === id || a.drop < DROP_END || a.glide) continue;
+      if (a.id === id || a.drop < DROP_END || a.glide || a.emerge) continue;
       const p = a.beh.pose, long = LENGTH[a.vehicle] / 2 - 1, r = a.vehicle === 'balloon' ? 2 : 1.15;
       if (long < 0.5 || a.vehicle === 'balloon') { out.push({ x: p.x, y: p.y, z: p.z, r }); continue; }
       for (const k of long > 1.4 ? [-long, 0, long] : [-long, long]) out.push({ x: p.x + Math.sin(p.yaw) * k, y: p.y, z: p.z + Math.cos(p.yaw) * k, r });
@@ -265,7 +286,7 @@ export class City {
     const a = this.actors.get(e.id); if (!a) return;
     const p = a.model.root.position;
     if (e.type === 'honk') {
-      const d = Vector3.Distance(p, this.rig.cam.position);
+      const d = Vector3.Distance(p, this.eye());
       this.audio.honk(a.vehicle, a.seed, clamp(1.15 - d / 130, 0, 1));
       if (a.vehicle !== 'balloon') this.fx.beep(p.x, p.y + a.model.height + 1.1, p.z);
     } else if (e.type === 'busArrive') this.people.busAt(this.env.graph.bays[e.bay]);
@@ -285,6 +306,7 @@ export class City {
     const p = a.model.root.position; return { x: p.x, y: Math.max(0, a.landed ? p.y : a.beh.pose.y), z: p.z, yaw: a.beh.pose.yaw, height: a.model.height, radius: a.model.radius, chase: this.driving.has(a.id) };
   }
   private pose(a: Actor, dt: number) {
+    if (a.emerge) return this.poseEmerging(a, dt);
     let q: Pose = a.beh.pose; const r = a.model.root;
     if (a.glide) {
       const g = a.glide; g.t += dt; const u = smooth(g.t / g.T), f = g.from;
@@ -302,19 +324,67 @@ export class City {
     const sq = a.landed && a.drop < DROP_END ? 1 - 0.22 * Math.max(0, 1 - Math.abs(a.drop - 0.9) / 0.12) : 1;
     r.scaling.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));
   }
+  private poseEmerging(a: Actor, dt: number) {
+    const e = a.emerge!, r = a.model.root, q = a.beh.pose;
+    if (e.t === 0 && dt > 0) { this.fx.burst(e.x, e.y + 1, e.z, 60); this.audio.pop(); }
+    e.t += dt;
+    if (e.t < RISE) {
+      // Stands up out of the paper with a little overshoot, turning to show off.
+      const u = e.t / RISE, v = u - 1, up = Math.max(0.02, 1 + 2.7 * v * v * v + 1.7 * v * v);
+      r.position.set(e.x, e.y, e.z); r.rotation.set(0, e.yaw + smooth(u) * Math.PI * 2, 0);
+      r.scaling.set(e.size, e.size * up, e.size);
+      return;
+    }
+    const u = smooth(Math.min(1, (e.t - RISE) / FLY)), y = Math.max(0, q.y);
+    const hop = Math.min(45, Math.hypot(q.x - e.x, q.z - e.z) * 0.3);
+    r.position.set(e.x + (q.x - e.x) * u, e.y + (y - e.y) * u + 4 * hop * u * (1 - u), e.z + (q.z - e.z) * u);
+    r.rotation.set(0, e.yaw + angleDelta(e.yaw, q.yaw) * u, 0);
+    r.scaling.setAll(e.size + (1 - e.size) * u);
+    if (e.t >= RISE + FLY) { a.emerge = null; a.beh.hold = false; this.fx.ring(q.x, y, q.z, a.model.radius); this.audio.pop(); }
+  }
   private tap() {
     const ray = this.scene.createPickingRay(this.scene.pointerX, this.scene.pointerY, null, this.rig.cam);
+    this.tapRay(ray.origin, ray.direction);
+  }
+  /** Poke whatever vehicle is along this ray, and follow it if it is one of ours. */
+  tapRay(origin: Vector3, direction: Vector3): void {
     let best: Actor | null = null, near = Infinity;
-    const v = new Vector3();
+    const v = new Vector3(), slack = this.ar ? 0.035 : 0.022;
     for (const a of this.actors.values()) {
-      const p = a.model.root.position; v.set(p.x, p.y + a.model.height / 2, p.z).subtractInPlace(ray.origin);
-      const t = Vector3.Dot(v, ray.direction); if (t < 0 || t > near) continue;
+      const p = a.model.root.position; v.set(p.x, p.y + a.model.height / 2, p.z).subtractInPlace(origin);
+      const t = Vector3.Dot(v, direction); if (t < 0 || t > near) continue;
       const miss = Math.sqrt(Math.max(0, v.lengthSquared() - t * t));
-      if (miss < Math.max(a.model.radius * 0.8, t * 0.022)) { best = a; near = t; }
+      if (miss < Math.max(a.model.radius * 0.8, t * slack)) { best = a; near = t; }
     }
     if (!best) return;
     best.beh.poke();
     if (!best.ambient) this.follow(best.id);
+  }
+
+  // ---- augmented reality ----------------------------------------------------
+  private eye(): Vector3 { return this.ar && this.scene.activeCamera ? this.scene.activeCamera.globalPosition : this.rig.cam.position; }
+  /** Show only the town, on top of the real world. Call before the XR session takes over the camera.
+   *  There is no way back: reload the page. */
+  enterAr(): void {
+    this.ar = true;
+    const scene = this.scene, b = this.board;
+    scene.fogMode = Scene.FOGMODE_NONE;
+    scene.clearColor = new Color4(0, 0, 0, 0);
+    scene.getMeshByName('sky')?.setEnabled(false);
+    this.split.set([]);
+    // Cut the world off at the edges of the board. Vehicles and effects stay whole, wherever they are.
+    const whole = new Set([...this.actors.values()].flatMap((a) => a.model.meshes.map((m) => m.material)));
+    for (const m of scene.materials) {
+      if (whole.has(m) || ['puff', 'confetti', 'banner', 'beep'].includes(m.name)) continue;
+      m.clipPlane = new Plane(1, 0, 0, -b.x1); m.clipPlane2 = new Plane(-1, 0, 0, b.x0);
+      m.clipPlane3 = new Plane(0, 0, 1, -b.z1); m.clipPlane4 = new Plane(0, 0, -1, b.z0);
+    }
+    if (this.sun && this.shadows) {
+      // The viewer walks around, so one shadow map covers the whole board.
+      const sun = this.sun, half = Math.hypot(b.x1 - b.x0, b.z1 - b.z0) / 2;
+      sun.orthoLeft = sun.orthoBottom = -half; sun.orthoRight = sun.orthoTop = half;
+      sun.position = new Vector3((b.x0 + b.x1) / 2, 0, (b.z0 + b.z1) / 2).subtract(sun.direction.scale(350));
+    }
   }
 
   /** One simulation step; `advance` can run many without drawing. */
@@ -351,11 +421,11 @@ export class City {
   private frame() {
     const real = Math.min(0.1, this.engine.getDeltaTime() / 1000);
     let left = real * this.timeScale; while (left > 1e-6) { const d = Math.min(0.05, left); this.step(d); left -= d; }
-    this.rig.update(real); this.split.update(real, (id) => this.targetOf(id));
-    this.aimShadows(); this.banners();
+    if (!this.ar) { this.rig.update(real); this.split.update(real, (id) => this.targetOf(id)); this.aimShadows(); }
+    this.banners();
     const f = this.rig.mode === 'follow' && this.followId ? this.actors.get(this.followId) : null;
     this.audio.update(real, f ? { id: f.vehicle, power: f.beh.power } : null);
-    this.adapt(real);
+    if (!this.ar) this.adapt(real);
     this.scene.render();
   }
   /** Keep the shadow map around what the camera looks at, moving in whole texels so edges do not crawl. */
@@ -378,7 +448,7 @@ export class City {
     sun.position = right.scale(u).addInPlace(up.scale(v)).addInPlace(d.scale(Vector3.Dot(p, d) - 350));
   }
   private banners() {
-    const cam = this.rig.cam.position;
+    const cam = this.eye();
     for (const a of this.actors.values()) {
       if (a.ambient || !a.name.trim()) continue;
       if (a.bannerT <= 0) { if (a.banner) { a.banner.dispose(); a.banner = null; } continue; }

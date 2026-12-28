@@ -214,7 +214,7 @@ export function openScanner(opts: ScannerOptions): { close(): void } {
     buttons.forEach((b) => { b.disabled = true; });
     submit.textContent = 'Sending…'; error.textContent = '';
     try {
-      await opts.onSend({ vehicle: current.vehicle, name: nameInput.value.trim().slice(0, 40), blob: await encode(current.canvas) });
+      await opts.onSend({ vehicle: current.vehicle, name: nameInput.value.trim().slice(0, 40), blob: await encodeTexture(current.canvas) });
       if (closed) return;
       leaveResult();
       handled = { text: 'Sent! Look for it in the city. Show me another sheet to scan again.', at: null, gone: 0 };
@@ -313,7 +313,7 @@ export function openScanner(opts: ScannerOptions): { close(): void } {
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 /** WebP where the browser can write it (not Safari), JPEG otherwise. */
-async function encode(canvas: HTMLCanvasElement): Promise<Blob> {
+export async function encodeTexture(canvas: HTMLCanvasElement): Promise<Blob> {
   const to = (type: string, q: number) => new Promise<Blob | null>((r) => canvas.toBlob(r, type, q));
   const webp = await to('image/webp', 0.9);
   if (webp?.type === 'image/webp') return webp;

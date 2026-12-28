@@ -39,7 +39,7 @@ export default defineConfig({
   server: { host: true, port: 5173, watch: { ignored: ['**/data/**', '**/tools/**', '**/test-results/**'] } },
   build: {
     target: 'es2022', chunkSizeWarningLimit: 8000,
-    rolldownOptions: { input: ['index.html', 'scan.html', 'print.html', 'drive.html'] },
+    rolldownOptions: { input: ['index.html', 'scan.html', 'print.html', 'drive.html', 'ar.html'] },
   },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 } as any);

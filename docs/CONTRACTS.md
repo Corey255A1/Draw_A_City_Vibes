@@ -78,6 +78,12 @@ class City {
 ```
 Every random choice in the city goes through a seedable RNG; `?seed=` in the URL sets it.
 
+## AR (`ar.html`, `src/arPage.ts`, `src/ar/`)
+- The city never moves. `ArSession` offsets the XR reference space and sets Babylon's `worldScalingFactor`; `placement.ts` converts between room metres and city units.
+- `City.enterAr()` (before the session starts) clips the world to `City.board`; `City.tapRay(origin, direction)`; `City.emergeFrom(creationId, origin)` before `addCreation(.., {arrive: true})` makes it rise from a sheet.
+- `sheetPose()` finds a sheet in the room from its corner circles and the AR camera's matrices (needs `camera-access`, so Android only).
+- Do not call `SplitView.set` in AR: it replaces the scene's active camera.
+
 ## Driving
 - `POST /api/drive/:id` `{driver, x, y, lift, boost, honk}` (axes -1..1) or `{driver, stop: true}`; answers `{screens}`. `driver` is a random hex token made by the phone. One driver per vehicle (409), four in all (429), released after 4 s of silence.
 - The server relays it on `/api/events` as `{type:'drive', id, input, honk}`; `input: null` means the driver let go. `/api/info` also has `driveUrl` (plain HTTP).

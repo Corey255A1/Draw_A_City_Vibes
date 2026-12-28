@@ -34,6 +34,19 @@ Click a vehicle, or pick it in the gallery, then choose **Drive**.
 
 Up to four people can drive at once with phones, each in their own part of the screen. When you stop, the vehicle carries on by itself.
 
+## In your room (augmented reality)
+
+Put the city on your table or floor and bring your drawings into it. Needs Chrome on an Android phone with ARCore, or a Meta Quest headset. iPhones cannot do this.
+
+On the device, open `https://<computer address>:8643/ar.html` (accept the certificate warning once), then choose **Start AR**.
+
+1. **Set it down:** aim at a table or the floor, then tap (headset: pinch or trigger).
+2. **Arrange:** drag to move the city. Use two fingers or two hands to turn and resize it. **Move city** picks it up again.
+3. **Bring in a drawing:**
+   - **Android:** choose **Scan a sheet** and point at your colored page. The vehicle rises out of the paper and flies into town. Print at 100% scale, or it will be placed at the wrong distance.
+   - **Quest:** choose **Set sheet spot** and point at where your sheet lies. Then scan with a phone as usual: the vehicle rises from that spot.
+4. **Play:** tap a vehicle to meet it, then **Drive**. Phones get an on-screen joystick; Quest uses the thumbsticks.
+
 ## Scanning with a phone
 
 The phone must be on the same Wi-Fi as the computer.
