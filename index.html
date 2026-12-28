@@ -45,9 +45,15 @@
         <h2 id="follow-name"></h2>
         <p id="follow-kind"></p>
         <p id="follow-status" aria-live="polite"></p>
+        <button type="button" id="btn-drive" class="btn small main">Drive</button>
       </div>
       <button type="button" id="follow-close" class="btn icon" aria-label="Stop following">&#x2715;</button>
     </section>
+
+    <div id="local-drive" hidden>
+      <p class="keys panel" id="local-keys"></p>
+      <button type="button" id="local-stop" class="btn">Stop driving</button>
+    </div>
   </div>
 
   <dialog id="gallery" aria-labelledby="gallery-title">
@@ -60,6 +66,15 @@
     <ul id="gallery-grid"></ul>
   </dialog>
 
+  <dialog id="drive-dialog" aria-labelledby="drive-title">
+    <h2 id="drive-title">Drive with your phone</h2>
+    <canvas id="drive-qr" role="img" aria-label="QR code that opens the controls on a phone"></canvas>
+    <p>Scan this with a phone on the same Wi-Fi. Up to four people can drive at once.</p>
+    <div class="actions">
+      <button type="button" id="drive-here" class="btn main">Drive on this screen</button>
+      <button type="button" id="drive-close" class="btn">Close</button>
+    </div>
+  </dialog>
   <div id="scan-host"></div>
   <div id="toast" role="status"></div>
 

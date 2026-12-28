@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#8fd3f4">
+  <title>Drive - Coloring City</title>
+  <link rel="icon" href="data:,">
+</head>
+<body class="drive-page">
+  <main id="pick" hidden>
+    <h1>Pick one to drive</h1>
+    <p id="pick-note" role="status"></p>
+    <ul id="cars"></ul>
+  </main>
+  <section id="drive" aria-label="Controls" hidden>
+    <header>
+      <div class="picture"><img id="drive-img" alt=""></div>
+      <h2 id="drive-name"></h2>
+      <button type="button" id="drive-stop" class="btn">Stop</button>
+    </header>
+    <p id="drive-note" role="status"></p>
+    <div id="pad-host"></div>
+  </section>
+  <noscript>Coloring City needs JavaScript.</noscript>
+  <script type="module" src="/src/drivePage.ts"></script>
+</body>
+</html>

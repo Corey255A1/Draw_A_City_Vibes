@@ -11,7 +11,7 @@ import { createApi, MAX_UPLOAD } from '../server/api.mjs';
 // @ts-ignore plain JS module
 import { createStatic } from '../server/static.mjs';
 // @ts-ignore plain JS module
-import { lanAddresses, scanUrl } from '../server/net.mjs';
+import { driveUrl, lanAddresses, scanUrl } from '../server/net.mjs';
 // @ts-ignore plain JS module
 import { getCertificate } from '../server/cert.mjs';
 
@@ -141,6 +141,52 @@ describe('creations api', () => {
   });
 });
 
+describe('driving', () => {
+  const A = 'a'.repeat(24), B = 'b'.repeat(24);
+  const steer = (id: string, body: object | string, headers = {}) => fetch(`${base}/api/drive/${id}`, { method: 'POST', body: typeof body === 'string' ? body : JSON.stringify(body), headers });
+  const make = async () => (await (await post('vehicle=car')).json()).id as string;
+  async function listen() {
+    const reader = (await fetch(`${base}/api/events`)).body!.pipeThrough(new TextDecoderStream()).getReader();
+    let text = '';
+    return { until: async (t: string) => { while (!text.includes(t)) text += (await reader.read()).value; }, close: () => reader.cancel() };
+  }
+
+  it('relays clean controls to the city and counts the screens', async () => {
+    const id = await make();
+    expect(await (await steer(id, { driver: A })).json()).toEqual({ screens: 0 });
+    const city = await listen();
+    expect(await (await steer(id, { driver: A, x: 9, y: -0.123, lift: 'up', boost: 1, honk: true, extra: '<b>' })).json()).toEqual({ screens: 1 });
+    await city.until(JSON.stringify({ type: 'drive', id, input: { x: 1, y: -0.12, lift: 0, boost: false }, honk: true }));
+    await steer(id, { driver: A, stop: true });
+    await city.until(JSON.stringify({ type: 'drive', id, input: null }));
+    await city.close();
+  });
+  it('gives each vehicle one driver, until that driver stops or goes quiet', async () => {
+    await down(); await up({ driveTimeoutMs: 80 });
+    const id = await make();
+    expect((await steer(id, { driver: A })).status).toBe(200);
+    expect((await steer(id, { driver: B })).status).toBe(409);
+    expect((await steer(id, { driver: B, stop: true })).status).toBe(409);
+    await steer(id, { driver: A, stop: true });
+    expect((await steer(id, { driver: B })).status).toBe(200);
+    await new Promise((r) => setTimeout(r, 200));
+    expect((await steer(id, { driver: A })).status).toBe(200);
+  });
+  it('allows four drivers and refuses bad or foreign requests', async () => {
+    const ids = await Promise.all([1, 2, 3, 4, 5].map(make));
+    const codes = []; for (const id of ids) codes.push((await steer(id, { driver: A })).status);
+    expect(codes).toEqual([200, 200, 200, 200, 429]);
+    expect((await steer(ids[0], 'nonsense')).status).toBe(400);
+    expect((await steer(ids[0], { driver: '<x>' })).status).toBe(400);
+    expect((await steer(ids[0], { driver: A, pad: 'x'.repeat(5000) })).status).toBe(400);
+    expect((await steer('ffffffffffffffff', { driver: A })).status).toBe(404);
+    expect((await steer(ids[0], { driver: A }, { Origin: 'https://evil.example' })).status).toBe(403);
+    await fetch(`${base}/api/creations/${ids[0]}`, { method: 'DELETE' });
+    expect((await steer(ids[0], { driver: A })).status).toBe(404);
+    expect((await steer(ids[4], { driver: B })).status).toBe(200);
+  });
+});
+
 it('serves only files inside dist', async () => {
   expect(await (await fetch(`${base}/`)).text()).toContain('city');
   for (const p of ['/../secret.txt', '/%2e%2e/secret.txt', '/..%2fsecret.txt', '/..%5csecret.txt', '//../secret.txt', '/api/creations/..%2f..%2fsecret/texture', '/%00', '/%zz']) {
@@ -157,6 +203,9 @@ it('picks the real network interface for phones', () => {
   expect(scanUrl(8643, {}, nics)).toBe('https://192.168.1.5:8643/scan.html');
   expect(scanUrl(8643, { LAN_IP: '10.0.0.9' }, nics)).toBe('https://10.0.0.9:8643/scan.html');
   expect(scanUrl(8643, {}, {})).toBeNull();
+  expect(driveUrl(8642, {}, nics)).toBe('http://192.168.1.5:8642/drive.html');
+  expect(driveUrl(8642, { SCAN_URL: 'https://city.example/play/scan.html' }, nics)).toBe('https://city.example/play/drive.html');
+  expect(driveUrl(8642, {}, {})).toBeNull();
 });
 
 it('reuses the certificate until an address changes', async () => {

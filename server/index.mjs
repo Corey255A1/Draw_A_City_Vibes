@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApi } from './api.mjs';
 import { getCertificate } from './cert.mjs';
-import { scanUrl } from './net.mjs';
+import { driveUrl, scanUrl } from './net.mjs';
 import { createStatic } from './static.mjs';
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -19,7 +19,7 @@ const dataDir = path.resolve(process.env.DATA_DIR ?? path.join(ROOT, 'data'));
 const distDir = path.resolve(process.env.DIST_DIR ?? path.join(ROOT, 'dist'));
 
 const getScanUrl = () => scanUrl(HTTPS_PORT);
-const api = await createApi({ dataDir, getScanUrl });
+const api = await createApi({ dataDir, getScanUrl, getDriveUrl: () => driveUrl(HTTP_PORT) });
 const serveStatic = createStatic(distDir);
 const onRequest = async (req, res) => {
   if (!(await api.handle(req, res))) await serveStatic(req, res);
@@ -43,6 +43,7 @@ console.log(`
 
   City on this PC     http://localhost:${HTTP_PORT}/
   Scan with a phone   ${phone ?? 'no network address found (set LAN_IP=...)'}
+  Drive with a phone  ${driveUrl(HTTP_PORT) ?? 'no network address found (set LAN_IP=...)'}
   Print sheets        http://localhost:${HTTP_PORT}/print.html
 ${phone ? `
   Phones show a certificate warning the first time. Choose Advanced, then continue.

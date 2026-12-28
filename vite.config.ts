@@ -24,7 +24,7 @@ function apiPlugin(): Plugin {
         const a = server.httpServer?.address();
         return a && typeof a === 'object' ? a.port : (server.config.server.port ?? 5173);
       };
-      const api = await createApi({ dataDir, getScanUrl: () => (useHttps ? scanUrl(port()) : (process.env.SCAN_URL ?? null)) });
+      const api = await createApi({ dataDir, getScanUrl: () => (useHttps ? scanUrl(port()) : (process.env.SCAN_URL ?? null)), getDriveUrl: () => { const u = useHttps ? scanUrl(port()) : (process.env.SCAN_URL ?? null); return u && new URL('drive.html', u).href; } });
       server.httpServer?.once('close', () => api.close());
       server.middlewares.use((req, res, next) => {
         api.handle(req, res).then((done: boolean) => { if (!done) next(); }, next);
@@ -39,7 +39,7 @@ export default defineConfig({
   server: { host: true, port: 5173, watch: { ignored: ['**/data/**', '**/tools/**', '**/test-results/**'] } },
   build: {
     target: 'es2022', chunkSizeWarningLimit: 8000,
-    rolldownOptions: { input: ['index.html', 'scan.html', 'print.html'] },
+    rolldownOptions: { input: ['index.html', 'scan.html', 'print.html', 'drive.html'] },
   },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
 } as any);

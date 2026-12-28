@@ -71,6 +71,12 @@ export class HeliBehavior extends Hoverer {
       Object.assign(this.pose, { x: p.x, y: p.y, z: p.z }); this.status = `Resting on ${p.label}`; this.timer = 2;
     } else { Object.assign(this.pose, { x: range(env.rng, -90, 90), y: air.heliAlt, z: range(env.rng, -70, 70) }); this.state = 'fly'; this.plan(); }
   }
+  resume(from: Pose) {
+    this.reserve(null);
+    Object.assign(this.pose, from, { pitch: 0, roll: 0 });
+    this.from = { id: -1, label: '', by: null, x: from.x, y: from.y, z: from.z };
+    this.state = 'up'; this.crate = false; this.carrying = false; this.power = 1; this.status = 'Lifting off';
+  }
   private plan() {
     const free = this.air.pads.filter((p) => !p.by && p !== this.from);
     if (free.length && this.env.rng() < 0.75) {
@@ -143,6 +149,11 @@ export class BalloonBehavior extends Hoverer {
       const p = pick(env.rng, free); this.reserve(p);
       Object.assign(this.pose, { x: p.x, y: 0, z: p.z }); this.status = 'Getting ready in the meadow'; this.timer = 4;
     } else { Object.assign(this.pose, { x: range(env.rng, -CITY_X, CITY_X), y: this.alt, z: range(env.rng, -CITY_Z, CITY_Z) }); this.wander(true); }
+  }
+  resume(from: Pose) {
+    this.reserve(null);
+    Object.assign(this.pose, from, { pitch: 0, roll: 0 });
+    this.dest = { x: from.x, y: 0, z: from.z }; this.state = 'up'; this.status = 'Floating back up';
   }
   private wander(first = false) {
     if (first) this.stops = Math.round(range(this.env.rng, 3, 6));

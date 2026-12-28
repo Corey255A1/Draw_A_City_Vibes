@@ -17,6 +17,8 @@ interface Person {
   x: number; z: number; y: number; yaw: number; speed: number; size: number; phase: number; off: number; visible: number;
   mode: 'walk' | 'curb' | 'cross' | 'wait' | 'board' | 'ride' | 'alight';
   at: Corner; to: Corner; tx: number; tz: number; bay: Bay | null; moving: boolean; t: number;
+  /** Sideways jump out of the way of somebody driving. */
+  ox: number; oz: number; jump: number;
 }
 
 /** Walkers follow sidewalks and cross with the lights; riders use the bus stops. */
@@ -53,7 +55,7 @@ export class People {
   private at(id: number) { let a = this.byBay.get(id); if (!a) this.byBay.set(id, (a = [])); return a; }
   private make(mode: Person['mode']): Person {
     const r = this.rng, c: Corner = { i: 0, j: 0, qx: 1, qz: 1 };
-    return { x: 0, z: 0, y: 0.14, yaw: r() * 6, speed: range(r, 1.1, 1.8), size: range(r, 0.85, 1.12), phase: r() * 6, off: range(r, -0.55, 0.55), visible: 1, mode, at: c, to: c, tx: 0, tz: 0, bay: null, moving: true, t: 0 };
+    return { x: 0, z: 0, y: 0.14, yaw: r() * 6, speed: range(r, 1.1, 1.8), size: range(r, 0.85, 1.12), phase: r() * 6, off: range(r, -0.55, 0.55), visible: 1, mode, at: c, to: c, tx: 0, tz: 0, bay: null, moving: true, t: 0, ox: 0, oz: 0, jump: 0 };
   }
   private pos(c: Corner, off: number) { return { x: nodeX(c.i) + c.qx * (WALK_LINE + off), z: nodeZ(c.j) + c.qz * (WALK_LINE + off) }; }
   /** Walk along a side of the current block. */
@@ -93,9 +95,14 @@ export class People {
     off.forEach((p, k) => { p.mode = 'alight'; p.x = door.x; p.z = door.z; p.bay = b; p.t = 2 + k * 0.7; this.waitSpot(p, b); q.push(p); });
   }
 
-  update(dt: number) {
+  update(dt: number, drivers: { x: number; z: number; r: number }[] = []) {
     for (const p of this.list) {
       p.moving = false;
+      const k = 1 - Math.min(1, dt * 1.5); p.ox *= k; p.oz *= k; p.jump = Math.max(0, p.jump - dt * 2.2);
+      for (const o of drivers) {
+        const ex = p.x + p.ox - o.x, ez = p.z + p.oz - o.z, d = Math.hypot(ex, ez) || 0.01, R = o.r + 0.9;
+        if (d < R) { p.ox += (ex / d) * (R - d); p.oz += (ez / d) * (R - d); if (p.jump <= 0) p.jump = 1; }
+      }
       if (p.mode === 'ride') { p.visible = 0; continue; }
       if ((p.mode === 'board' || p.mode === 'alight') && p.t > 0) { p.t -= dt; if (p.mode === 'alight') { p.visible = 0; continue; } }
       p.visible = Math.min(1, p.visible + dt * 4);
@@ -120,7 +127,7 @@ export class People {
       this.list.forEach((p, k) => {
         const sw = p.moving ? Math.sin(p.phase) * (leg ? 0.65 : 0.55) * sign * (arm ? -1 : 1) : 0;
         const bob = p.moving ? Math.abs(Math.cos(p.phase)) * 0.05 : Math.sin(p.phase + this.sim.time * 2) * 0.01;
-        c.set(k, p.x, p.y + bob, p.z, p.yaw, p.size * p.visible, arm || leg ? sw : 0, 0, px, py, pz);
+        c.set(k, p.x + p.ox, p.y + bob + 3.2 * p.jump * (1 - p.jump), p.z + p.oz, p.yaw, p.size * p.visible, arm || leg ? sw : 0, 0, px, py, pz);
       });
       c.flush();
     }

@@ -36,6 +36,8 @@ export class StandaloneStore implements CreationStore {
   }
 
   scanUrl() { return null; }
+  driveUrl() { return null; }
+  onDrive() { /* no other devices without a server */ }
 
   async list(): Promise<Creation[]> {
     const rows: Row[] = await wait(this.objects('readonly').index('createdAt').getAll());

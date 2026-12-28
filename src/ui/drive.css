@@ -1,0 +1,36 @@
+.pad { display: flex; justify-content: space-between; align-items: center; gap: 24px; width: 100%; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
+.stick { position: relative; flex: none; width: clamp(150px, 44vmin, 260px); aspect-ratio: 1; border: 4px solid var(--ink); border-radius: 50%; background: rgb(255 253 246 / .8); touch-action: none; cursor: grab; }
+.knob { position: absolute; inset: 29%; border: 4px solid var(--ink); border-radius: 50%; background: var(--red); transition: transform .12s; }
+.stick.live .knob { transition: none; }
+.pad-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, auto)); gap: 14px; }
+.pad-btn { width: clamp(76px, 21vmin, 120px); aspect-ratio: 1; border: 4px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink); font: inherit; font-size: clamp(1rem, 4.4vmin, 1.35rem); font-weight: 800; box-shadow: 0 5px 0 var(--ink); touch-action: none; cursor: pointer; padding: 0; }
+.pad-btn.live, .pad-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--ink); }
+.pad-btn.horn { background: var(--yellow); }
+.pad-btn.turbo { background: #ff9d5c; }
+
+.drive-page { overflow: auto; }
+#pick { max-width: 900px; margin: 0 auto; padding: 24px 18px 40px; }
+#pick h1 { font-size: clamp(1.8rem, 8vw, 2.8rem); line-height: 1.05; }
+#pick > p { margin: .4rem 0 1.2rem; font-size: 1.05rem; }
+#cars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.car { display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 100%; height: 100%; padding: 12px; border: var(--edge); border-radius: 18px; background: var(--paper); color: inherit; font: inherit; font-weight: 800; box-shadow: 0 4px 0 var(--ink); cursor: pointer; overflow-wrap: anywhere; }
+.car .picture { height: 92px; padding: 8px; }
+#drive { position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; overflow: hidden; touch-action: none;
+  padding: max(14px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+#drive header { display: flex; align-items: center; gap: 12px; }
+#drive header .picture { width: 84px; height: 60px; padding: 6px; flex: none; }
+#drive h2 { flex: 1; min-width: 0; font-size: 1.3rem; line-height: 1.1; overflow-wrap: anywhere; }
+#drive-note { text-align: center; font-weight: 700; font-size: 1.1rem; min-height: 2.6em; }
+@media (orientation: portrait) { #drive .pad { flex-direction: column-reverse; justify-content: flex-end; gap: 34px; } #drive .stick { width: min(72vw, 44vh); } #drive .pad-buttons { grid-template-columns: repeat(4, auto); gap: 12px; } #drive .pad-btn { width: min(19.5vw, 104px); font-size: min(4.2vw, 1.3rem); } }
+
+/* Driving in the city window itself */
+body.split #follow, body.split #phone { display: none; }
+#local-drive { position: absolute; inset: auto 24px 24px; display: flex; flex-direction: column; align-items: center; gap: 10px; pointer-events: none !important; }
+#local-drive > *, #local-drive .stick, #local-drive .pad-buttons { pointer-events: auto; }
+#local-drive .pad { pointer-events: none; }
+#local-drive .keys { padding: .5rem 1rem; font-weight: 700; }
+@media (pointer: fine) { #local-drive .pad { display: none; } }
+@media (pointer: coarse) { #local-drive .keys { display: none; } }
+#drive-dialog { width: min(420px, calc(100vw - 24px)); padding: 1.4rem; text-align: center; }
+#drive-dialog canvas { display: block; width: 260px !important; height: 260px !important; margin: .8rem auto; }
+#drive-dialog .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 1rem; }

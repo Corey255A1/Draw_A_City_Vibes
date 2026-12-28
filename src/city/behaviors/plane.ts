@@ -76,6 +76,16 @@ export class PlaneBehavior implements Behavior {
       this.enterCircuit(); this.follow(0);
     }
   }
+  resume(from: Pose) {
+    if (this.stand >= 0) { this.port.stands[this.stand] = null; this.stand = -1; }
+    // The next bend of the oval that lies ahead of where we are.
+    this.phi = Math.atan2(from.x / RX, (from.z - CZ) / RZ);
+    if (this.phi < 0) this.phi += Math.PI * 2;
+    Object.assign(this.pose, from, { y: clamp(from.y, 45, 75), pitch: 0, roll: 0 });
+    this.v = CRUISE; this.power = 1; this.legs = Math.round(range(this.env.rng, 6, 12)); this.status = 'Flying around the city';
+    this.path = new Path([{ ...this.pose }, { ...this.pose }]);
+    this.enterCircuit();
+  }
   get onGround() { return this.state === 'parked' || this.state === 'taxiOut' || this.state === 'taxiIn'; }
   /** On the southern or western side of the oval, under half a lap before the turn to final. */
   get nearTurnIn() { const k = (this.phi / (Math.PI / 4)) % 8; return this.state === 'circuit' && k > 3.4 && k < 6.6; }

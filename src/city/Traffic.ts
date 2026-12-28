@@ -26,6 +26,8 @@ export class TrafficSim {
   readonly vehicles = new Map<string, TrafficVehicle>();
   time = 0;
   onHop: ((v: TrafficVehicle) => void) | null = null;
+  /** Things on the road that do not follow lanes: vehicles driven by people. */
+  obstacles: { x: number; z: number; r: number }[] = [];
   private occ: TrafficVehicle[][];
   private claims: Claim[][];
 
@@ -184,6 +186,13 @@ export class TrafficSim {
         off += el.len; el = this.graph.conn(v.next!);
       } else { off += el.len; el = this.graph.lane(el.to); }
       first = false;
+    }
+    if (this.obstacles.length) {
+      const p = this.pose(v), fx = Math.sin(p.heading), fz = Math.cos(p.heading);
+      for (const o of this.obstacles) {
+        const dx = o.x - p.x, dz = o.z - p.z, f = dx * fx + dz * fz;
+        if (f > 0 && f < 24 && Math.abs(dx * fz - dz * fx) < o.r + 1) see(f - o.r - v.half - 0.6, 0);
+      }
     }
     return { gap, speed };
   }

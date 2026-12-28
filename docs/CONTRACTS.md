@@ -73,7 +73,13 @@ class City {
   setMuted(m: boolean): void;
   readonly activeIds: string[];         // oldest first; the caller enforces the 24 cap
   on(ev: 'select' | 'camera' | 'status', cb): () => void;  // status: {id, text} e.g. "Delivering crates"
-  stats(): { fps: number; drawCalls: number };
+  stats(): { fps: number; drawCalls: number; tilt: number };
 }
 ```
 Every random choice in the city goes through a seedable RNG; `?seed=` in the URL sets it.
+
+## Driving
+- `POST /api/drive/:id` `{driver, x, y, lift, boost, honk}` (axes -1..1) or `{driver, stop: true}`; answers `{screens}`. `driver` is a random hex token made by the phone. One driver per vehicle (409), four in all (429), released after 4 s of silence.
+- The server relays it on `/api/events` as `{type:'drive', id, input, honk}`; `input: null` means the driver let go. `/api/info` also has `driveUrl` (plain HTTP).
+- `City.drive(id, input | null)`, `City.honk(id)`, `City.drivers`, event `drivers`. `DriveBehavior` replaces the vehicle's own behavior; afterwards a new one continues through `resume(pose)`.
+- With two or more drivers `SplitView` shows one chase camera each.

@@ -6,6 +6,7 @@ import { Gallery } from './ui/gallery';
 import { IdleTimer } from './ui/IdleTimer';
 import { Roster } from './ui/Roster';
 import { $, toast, VEHICLE_LABEL } from './ui/dom';
+import { DrivePad } from './ui/DrivePad';
 import { showThumbnail } from './ui/thumbnail';
 import './ui/style.css';
 
@@ -80,6 +81,7 @@ async function start() {
     if (img.dataset.for !== c.id) showThumbnail(img, c);
     $('#follow-name').textContent = c.name || VEHICLE_LABEL[c.vehicle];
     $('#follow-kind').textContent = c.name ? VEHICLE_LABEL[c.vehicle] : '';
+    $('#btn-drive').hidden = city.drivers.includes(c.id);
     $('#follow-status').textContent = statuses.get(c.id) ?? 'Exploring the city';
   };
   const select = (id: string | null) => { selected = id; renderCard(); };
@@ -175,10 +177,56 @@ async function start() {
     await QRCode.toCanvas($<HTMLCanvasElement>('#phone-qr'), phoneUrl, { width: 320, margin: 2 });
   }
 
+  // --- driving -------------------------------------------------------------
+  let local: { id: string; stop(): void } | null = null;
+  const asked = new Map<string, number>(); // vehicles a phone wants that are still in the gallery
+  store.onDrive((e) => {
+    if (local?.id === e.id) return; // this screen has the wheel
+    if (e.input && !city.has(e.id)) {
+      if (performance.now() - (asked.get(e.id) ?? -1e9) > 10_000) { asked.set(e.id, performance.now()); roster.visit(e.id); }
+      return;
+    }
+    if (e.input && !city.drivers.includes(e.id)) idle.touch();
+    if (city.drive(e.id, e.input) && e.input && e.honk) city.honk(e.id);
+  });
+  city.on('drivers', (ids: string[]) => {
+    document.body.classList.toggle('split', ids.length > 1);
+    if (local && !ids.includes(local.id)) local.stop();
+    renderCard();
+    idle.touch();
+  });
+  const driveHere = (id: string) => {
+    const c = roster.get(id);
+    if (!c) return;
+    local?.stop();
+    if (!city.drive(id, { x: 0, y: 0, lift: 0, boost: false })) return toast('It is still on its way. Try again in a moment.');
+    const box = $('#local-drive'), pad = new DrivePad(box, c.vehicle, () => city.honk(id));
+    $('#local-keys').textContent = `Arrow keys to ${c.vehicle === 'plane' ? 'fly' : 'move'}${c.vehicle === 'heli' || c.vehicle === 'balloon' ? ', E and Q for up and down' : ''}${c.vehicle === 'balloon' ? '' : ', Shift for turbo'}, H to ${c.vehicle === 'plane' ? 'roll' : 'honk'}`;
+    box.hidden = false;
+    $('#bar').hidden = true;
+    const timer = setInterval(() => { idle.touch(); city.drive(id, pad.input); box.dataset.tilt = city.stats().tilt.toFixed(2); }, 33);
+    local = {
+      id,
+      stop() { local = null; clearInterval(timer); pad.dispose(); box.hidden = true; $('#bar').hidden = false; city.drive(id, null); },
+    };
+    $('#city').focus();
+  };
+  $('#local-stop').addEventListener('click', () => local?.stop());
+  const driveDialog = $<HTMLDialogElement>('#drive-dialog');
+  const driveUrl = store.driveUrl();
+  $('#btn-drive').addEventListener('click', () => {
+    if (!selected) return;
+    if (!driveUrl) return driveHere(selected);
+    const id = selected;
+    $<HTMLButtonElement>('#drive-here').onclick = () => { driveDialog.close(); driveHere(id); };
+    QRCode.toCanvas($<HTMLCanvasElement>('#drive-qr'), `${driveUrl}#${id}`, { width: 520, margin: 2 }).then(() => driveDialog.showModal(), (e) => { console.error(e); driveHere(id); });
+  });
+  $('#drive-close').addEventListener('click', () => driveDialog.close());
+
   // --- unattended screens tour the city -----------------------------------
   let before: CameraMode | null = null;
   const idle = new IdleTimer(TOUR_AFTER_MS, () => {
-    if (scanning || gallery.isOpen || mode === 'tour') return;
+    if (scanning || gallery.isOpen || city.drivers.length || mode === 'tour') return;
     before = mode;
     setMode('tour');
   }, () => {

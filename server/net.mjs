@@ -22,3 +22,10 @@ export function scanUrl(port, env = process.env, interfaces) {
   const ip = env.LAN_IP || lanAddresses(interfaces)[0];
   return ip ? `https://${ip}${port === 443 ? '' : `:${port}`}/scan.html` : null;
 }
+
+/** Steering needs no camera, so phones get the plain address without a certificate warning. */
+export function driveUrl(httpPort, env = process.env, interfaces) {
+  if (env.SCAN_URL) return new URL('drive.html', env.SCAN_URL).href;
+  const ip = env.LAN_IP || lanAddresses(interfaces)[0];
+  return ip ? `http://${ip}${httpPort === 80 ? '' : `:${httpPort}`}/drive.html` : null;
+}

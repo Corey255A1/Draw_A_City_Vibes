@@ -25,6 +25,15 @@ Open <http://localhost:8642/> on the computer or TV that shows the city.
 
 Up to 24 vehicles are out at once. After that the oldest one parks in the gallery, where you can bring it back.
 
+## Drive one yourself
+
+Click a vehicle, or pick it in the gallery, then choose **Drive**.
+
+- **With a phone:** scan the QR code that appears. You get a joystick and buttons, and the big screen shows the view from behind your vehicle. No certificate warning this time. After sending a new sheet you can also choose **Drive it with this phone**.
+- **On this screen:** choose **Drive on this screen**. Use the arrow keys, `Shift` for turbo, `H` to honk, and `E` / `Q` to go up and down in the helicopter and balloon. Touch screens get a joystick.
+
+Up to four people can drive at once with phones, each in their own part of the screen. When you stop, the vehicle carries on by itself.
+
 ## Scanning with a phone
 
 The phone must be on the same Wi-Fi as the computer.
@@ -55,7 +64,7 @@ Set these before `npm start`, for example `HTTPS_PORT=9443 npm start`.
 
 ## Without a server
 
-`npm run build` makes a `dist` folder that works on any static web host. Each device then keeps its own city, saved in that browser. The live camera needs the site to be on HTTPS.
+`npm run build` makes a `dist` folder that works on any static web host. Each device then keeps its own city, saved in that browser. The live camera needs the site to be on HTTPS. Vehicles can be driven on the same screen, but not from another phone.
 
 ## Development
 

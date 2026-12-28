@@ -2,6 +2,7 @@ import { createReadStream } from 'node:fs';
 import { CreationFiles, ID_RE, StoreFullError, TYPES, VEHICLES, sniffImage } from './store.mjs';
 
 export const MAX_UPLOAD = 8 * 1024 * 1024;
+export const MAX_DRIVERS = 4; // as many as the split screen shows
 
 const json = (res, status, body, headers = {}) => {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...headers });
@@ -40,19 +41,29 @@ function readBody(req, limit) {
  * handle() resolves false when the request is not for the API.
  * @param {{ dataDir: string, getScanUrl?: () => string | null, maxCreations?: number, heartbeatMs?: number }} options
  */
-export async function createApi({ dataDir, getScanUrl = () => null, maxCreations = 500, heartbeatMs = 20_000 }) {
+export async function createApi({ dataDir, getScanUrl = () => null, getDriveUrl = () => null, driveTimeoutMs = 4000, maxCreations = 500, heartbeatMs = 20_000 }) {
   const store = await new CreationFiles(dataDir, maxCreations).open();
   const clients = new Set();
   const publish = (event) => { for (const res of clients) res.write(`data: ${JSON.stringify(event)}\n\n`); };
   const heartbeat = setInterval(() => { for (const res of clients) res.write(': still here\n\n'); }, heartbeatMs);
   heartbeat.unref();
+  /** Vehicle id -> the phone that is steering it. One driver each, until it stops or goes quiet. */
+  const drivers = new Map();
+  const stopDriving = (id) => {
+    const d = drivers.get(id);
+    if (!d) return;
+    clearTimeout(d.timer);
+    drivers.delete(id);
+    publish({ type: 'drive', id, input: null });
+  };
+  const axis = (n) => (Number.isFinite(n) ? Math.max(-1, Math.min(1, Math.round(n * 100) / 100)) : 0);
   const toCreation = ({ id, vehicle, name, createdAt }) => ({ id, vehicle, name, createdAt, textureUrl: `/api/creations/${id}/texture` });
 
   async function route(req, res, url) {
     const { method } = req;
     const p = url.pathname;
 
-    if (p === '/api/info' && method === 'GET') return json(res, 200, { app: 'coloring-city', scanUrl: getScanUrl() });
+    if (p === '/api/info' && method === 'GET') return json(res, 200, { app: 'coloring-city', scanUrl: getScanUrl(), driveUrl: getDriveUrl() });
 
     if (p === '/api/events' && method === 'GET') {
       res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', 'X-Accel-Buffering': 'no', 'X-Content-Type-Options': 'nosniff' });
@@ -89,6 +100,27 @@ export async function createApi({ dataDir, getScanUrl = () => null, maxCreations
       return;
     }
 
+    const drive = /^\/api\/drive\/([^/]+)$/.exec(p);
+    if (drive) {
+      if (method !== 'POST') return fail(res, 405, 'Method not allowed.', { Allow: 'POST' });
+      const id = drive[1];
+      const body = await readBody(req, 1024);
+      let msg = null;
+      try { msg = JSON.parse(String(body)); } catch { /* answered below */ }
+      if (!msg || typeof msg !== 'object' || typeof msg.driver !== 'string' || !/^[0-9a-f]{16,64}$/.test(msg.driver)) return fail(res, 400, 'Bad controls.');
+      if (!ID_RE.test(id) || !store.get(id)) { stopDriving(id); return fail(res, 404, 'That vehicle is gone.'); }
+      const now = drivers.get(id);
+      if (now && now.driver !== msg.driver) return fail(res, 409, 'Somebody else is driving this one.');
+      if (msg.stop === true) { stopDriving(id); return json(res, 200, { screens: clients.size }); }
+      if (!now && drivers.size >= MAX_DRIVERS) return fail(res, 429, `${MAX_DRIVERS} people are driving already. Wait for a turn.`);
+      clearTimeout(now?.timer);
+      const timer = setTimeout(() => stopDriving(id), driveTimeoutMs);
+      timer.unref();
+      drivers.set(id, { driver: msg.driver, timer });
+      publish({ type: 'drive', id, input: { x: axis(msg.x), y: axis(msg.y), lift: axis(msg.lift), boost: msg.boost === true }, honk: msg.honk === true });
+      return json(res, 200, { screens: clients.size });
+    }
+
     const m = /^\/api\/creations\/([^/]+)(\/texture)?$/.exec(p);
     if (m) {
       const [, id, texture] = m;
@@ -107,6 +139,7 @@ export async function createApi({ dataDir, getScanUrl = () => null, maxCreations
       if (!texture && method === 'DELETE') {
         if (!item || !(await store.remove(id))) return fail(res, 404, 'Not found.');
         json(res, 200, { id });
+        stopDriving(id);
         return publish({ type: 'removed', id });
       }
     }
@@ -129,6 +162,8 @@ export async function createApi({ dataDir, getScanUrl = () => null, maxCreations
     },
     close() {
       clearInterval(heartbeat);
+      for (const d of drivers.values()) clearTimeout(d.timer);
+      drivers.clear();
       for (const res of clients) res.end();
       clients.clear();
     },

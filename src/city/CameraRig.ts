@@ -4,7 +4,7 @@ import type { Aabb } from './World';
 import { angleDelta, clamp, damp } from './rng';
 
 export type CameraMode = 'orbit' | 'follow' | 'tour';
-export interface FollowTarget { x: number; y: number; z: number; yaw: number; height: number; radius: number }
+export interface FollowTarget { x: number; y: number; z: number; yaw: number; height: number; radius: number; /** Somebody is steering: stay right behind. */ chase?: boolean }
 
 /** Scenic tour stops: target, direction, tilt and distance. */
 const SCENES: { t: [number, number, number]; a: number; b: number; r: number }[] = [
@@ -36,6 +36,8 @@ export class CameraRig {
     scene.onPointerObservable.add((p) => { if (p.type === 1) { this.pressed++; } if (p.type === 2) this.pressed = 0; });
     this.sync();
   }
+  /** Arrow keys turn the camera, except while they steer a vehicle. */
+  setKeys(on: boolean) { const c = this.cam; [c.keysUp, c.keysDown, c.keysLeft, c.keysRight] = on ? [[38], [40], [37], [39]] : [[], [], [], []]; }
   private sync() { this.last = { alpha: this.cam.alpha, beta: this.cam.beta, radius: this.cam.radius }; }
 
   setMode(m: CameraMode) {
@@ -108,7 +110,8 @@ export class CameraRig {
     const t = this.mode === 'tour' && !this.shotTarget ? null : getter();
     let goal: Vector3, alpha: number;
     if (t) {
-      this.yaw += angleDelta(this.yaw, t.yaw) * damp(1.7, dt);
+      if (t.chase && !this.pressed) this.want.alpha += angleDelta(this.want.alpha, 0) * damp(1.5, dt);
+      this.yaw += angleDelta(this.yaw, t.yaw) * damp(t.chase ? 3.5 : 1.7, dt);
       goal = new Vector3(t.x, t.y + t.height * 0.55, t.z);
       alpha = -Math.PI / 2 - this.yaw + this.want.alpha;
     } else if (this.mode === 'tour') { this.want.alpha += dt * 0.05; goal = this.scene; alpha = this.want.alpha; }
@@ -119,11 +122,14 @@ export class CameraRig {
     c.target.copyFrom(this.center);
     // Tilt over buildings instead of cutting through them.
     let beta = this.want.beta;
-    if (t) while (beta > 0.14 && this.blocked(goal, alpha, beta, this.want.radius)) beta -= 0.06;
+    let radius = this.want.radius;
+    // Steering from straight above is confusing, so a driver's camera moves in close before it tilts up.
+    if (t?.chase) while (radius > 7 && this.blocked(goal, alpha, beta, radius)) radius -= 0.5;
+    if (t) while (beta > 0.14 && this.blocked(goal, alpha, beta, radius)) beta -= 0.06;
     const lift = this.want.beta - Math.max(0.13, beta);
     this.lift += (lift - this.lift) * damp(lift > this.lift ? 5 : 1.4, dt);
     const s = damp(touched ? 30 : 1.5 + 8 * this.blend, dt);
-    c.alpha += angleDelta(c.alpha, alpha) * s; c.beta += (this.want.beta - this.lift - c.beta) * s; c.radius += (this.want.radius - c.radius) * damp(touched ? 30 : 2.5, dt);
+    c.alpha += angleDelta(c.alpha, alpha) * s; c.beta += (this.want.beta - this.lift - c.beta) * s; c.radius += (radius - c.radius) * damp(touched ? 30 : radius < c.radius && t?.chase ? 7 : 2.5, dt);
     this.sync();
   }
 }

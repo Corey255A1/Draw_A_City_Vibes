@@ -87,7 +87,12 @@ viewer.addEventListener('keydown', (e) => {
   else if (e.key === 'ArrowRight') step(1);
 });
 viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
-viewer.addEventListener('close', () => { current = null; history.replaceState(null, '', location.pathname + location.search); });
+viewer.addEventListener('close', () => {
+  // This event comes a little late: another sheet may have been opened, or its link followed, in the meantime.
+  if (viewer.open) return;
+  if (location.hash === `#${current}`) history.replaceState(null, '', location.pathname + location.search);
+  current = null;
+});
 
 const results = await Promise.allSettled(VEHICLE_IDS.map(load));
 results.forEach((r) => { if (r.status === 'rejected') console.warn(r.reason); });

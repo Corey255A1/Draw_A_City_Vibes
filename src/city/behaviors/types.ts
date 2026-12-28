@@ -32,6 +32,8 @@ export interface Behavior {
   spin?: number;
   /** Crate hanging below (helicopter). */
   carrying?: boolean;
+  /** Carry on by itself from here, after somebody drove it. */
+  resume?(from: Pose): void;
   update(dt: number): void;
   /** Somebody clicked it. */
   poke(): void;

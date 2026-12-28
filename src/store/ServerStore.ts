@@ -1,5 +1,5 @@
 import type { Creation, VehicleId } from '../shared/types';
-import type { CreationStore, StoreEvent } from './CreationStore';
+import type { CreationStore, DriveEvent, StoreEvent } from './CreationStore';
 
 async function check(res: Response): Promise<Response> {
   if (res.ok) return res;
@@ -17,7 +17,11 @@ export class ServerStore implements CreationStore {
   private held: StoreEvent[] | null = null;
   private syncRun = 0;
 
-  constructor(private base: string, private phoneUrl: string | null) {}
+  constructor(private base: string, private phoneUrl: string | null, private drivePage: string | null = null) {}
+
+  driveUrl() { return this.drivePage; }
+  onDrive(cb: (e: DriveEvent) => void) { this.driveSubs.add(cb); }
+  private driveSubs = new Set<(e: DriveEvent) => void>();
 
   scanUrl() { return this.phoneUrl; }
 
@@ -67,8 +71,10 @@ export class ServerStore implements CreationStore {
     const source = (this.source = new EventSource(this.url('api/events')));
     source.onopen = () => void this.resync();
     source.onmessage = (m) => {
-      let e: StoreEvent;
-      try { e = JSON.parse(m.data); } catch { return; }
+      let data: StoreEvent | ({ type: 'drive' } & DriveEvent);
+      try { data = JSON.parse(m.data); } catch { return; }
+      if (data.type === 'drive') { for (const cb of this.driveSubs) cb(data); return; }
+      let e: StoreEvent = data;
       if (e.type === 'added') e = { type: 'added', creation: this.fix(e.creation) };
       if (this.held) this.held.push(e); else this.apply(e);
     };

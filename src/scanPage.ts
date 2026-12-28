@@ -19,7 +19,10 @@ function scan(store: CreationStore) {
   const scanner = openScanner({
     host: $('#scan-host'),
     onSend: async (r) => {
-      await store.add(r.vehicle, r.name, r.blob);
+      const made = await store.add(r.vehicle, r.name, r.blob);
+      const link = $<HTMLAnchorElement>('#message-drive');
+      link.hidden = store.mode !== 'server';
+      link.href = `drive.html#${made.id}`;
       sent = true;
       scanner.close();
       const who = r.name || `Your ${VEHICLE_LABEL[r.vehicle].toLowerCase()}`;

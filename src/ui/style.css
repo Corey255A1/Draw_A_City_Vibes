@@ -54,6 +54,7 @@ h1, h2, h3, p { margin: 0; }
 #follow h2 { font-size: 1.15rem; overflow-wrap: anywhere; line-height: 1.15; }
 #follow-kind { font-size: .9rem; }
 #follow-status { font-weight: 700; margin-top: .2rem; }
+#btn-drive { margin-top: .5rem; }
 
 dialog { width: min(980px, calc(100vw - 24px)); max-height: min(760px, calc(100dvh - 24px)); padding: 0; background: var(--paper); color: var(--ink); border: var(--edge); border-radius: 22px; overflow-y: auto; }
 dialog::backdrop { background: rgb(35 52 74 / .5); }
