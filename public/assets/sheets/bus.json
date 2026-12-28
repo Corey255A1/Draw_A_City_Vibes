@@ -1,0 +1,919 @@
+{
+ "id": "bus",
+ "version": 1,
+ "title": "Bus",
+ "texW": 2048,
+ "texH": 1531,
+ "regions": [
+  {
+   "id": 1,
+   "name": "body",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffc62e",
+   "swatch": [
+    64,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 2,
+   "name": "stripe",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    96,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 3,
+   "name": "window",
+   "panel": "left",
+   "fixed": false,
+   "color": "#9fe3ff",
+   "swatch": [
+    128,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 4,
+   "name": "sign",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    160,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 5,
+   "name": "bumper",
+   "panel": "left",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    192,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 6,
+   "name": "light",
+   "panel": "left",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    224,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 7,
+   "name": "taillight",
+   "panel": "left",
+   "fixed": false,
+   "color": "#e0304a",
+   "swatch": [
+    256,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 8,
+   "name": "fender",
+   "panel": "left",
+   "fixed": false,
+   "color": "#e0a010",
+   "swatch": [
+    288,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 9,
+   "name": "tire",
+   "panel": "left",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    320,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 10,
+   "name": "wheel",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    352,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 11,
+   "name": "slot",
+   "panel": "left",
+   "fixed": true,
+   "color": "#23252c",
+   "swatch": [
+    384,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 12,
+   "name": "body",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffc62e",
+   "swatch": [
+    416,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 13,
+   "name": "stripe",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    448,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 14,
+   "name": "window",
+   "panel": "right",
+   "fixed": false,
+   "color": "#9fe3ff",
+   "swatch": [
+    480,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 15,
+   "name": "door",
+   "panel": "right",
+   "fixed": false,
+   "color": "#4fc3a1",
+   "swatch": [
+    512,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 16,
+   "name": "sign",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    544,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 17,
+   "name": "bumper",
+   "panel": "right",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    576,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 18,
+   "name": "light",
+   "panel": "right",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    608,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 19,
+   "name": "taillight",
+   "panel": "right",
+   "fixed": false,
+   "color": "#e0304a",
+   "swatch": [
+    640,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 20,
+   "name": "fender",
+   "panel": "right",
+   "fixed": false,
+   "color": "#e0a010",
+   "swatch": [
+    672,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 21,
+   "name": "tire",
+   "panel": "right",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    704,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 22,
+   "name": "wheel",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    736,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 23,
+   "name": "slot",
+   "panel": "right",
+   "fixed": true,
+   "color": "#23252c",
+   "swatch": [
+    768,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 24,
+   "name": "body",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffc62e",
+   "swatch": [
+    800,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 25,
+   "name": "stripe",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    832,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 26,
+   "name": "window",
+   "panel": "front",
+   "fixed": false,
+   "color": "#9fe3ff",
+   "swatch": [
+    864,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 27,
+   "name": "mouth",
+   "panel": "front",
+   "fixed": false,
+   "color": "#8a3b2e",
+   "swatch": [
+    896,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 28,
+   "name": "sign",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    928,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 29,
+   "name": "bumper",
+   "panel": "front",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    960,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 30,
+   "name": "light",
+   "panel": "front",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    992,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 31,
+   "name": "pupil",
+   "panel": "front",
+   "fixed": true,
+   "color": "#1b1b22",
+   "swatch": [
+    1024,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 32,
+   "name": "glint",
+   "panel": "front",
+   "fixed": true,
+   "color": "#ffffff",
+   "swatch": [
+    1056,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 33,
+   "name": "fender",
+   "panel": "front",
+   "fixed": false,
+   "color": "#e0a010",
+   "swatch": [
+    1088,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 34,
+   "name": "tire",
+   "panel": "front",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    1120,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 35,
+   "name": "body",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ffc62e",
+   "swatch": [
+    1152,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 36,
+   "name": "stripe",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    1184,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 37,
+   "name": "window",
+   "panel": "back",
+   "fixed": false,
+   "color": "#9fe3ff",
+   "swatch": [
+    1216,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 38,
+   "name": "sign",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    1248,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 39,
+   "name": "bumper",
+   "panel": "back",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1280,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 40,
+   "name": "taillight",
+   "panel": "back",
+   "fixed": false,
+   "color": "#e0304a",
+   "swatch": [
+    1312,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 41,
+   "name": "fender",
+   "panel": "back",
+   "fixed": false,
+   "color": "#e0a010",
+   "swatch": [
+    1344,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 42,
+   "name": "tire",
+   "panel": "back",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    1376,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 43,
+   "name": "body",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ffc62e",
+   "swatch": [
+    1408,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 44,
+   "name": "roof",
+   "panel": "top",
+   "fixed": false,
+   "color": "#fff3c9",
+   "swatch": [
+    1440,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 45,
+   "name": "sign",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    1472,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 46,
+   "name": "bumper",
+   "panel": "top",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1504,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 47,
+   "name": "light",
+   "panel": "top",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    1536,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 48,
+   "name": "taillight",
+   "panel": "top",
+   "fixed": false,
+   "color": "#e0304a",
+   "swatch": [
+    1568,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 49,
+   "name": "fender",
+   "panel": "top",
+   "fixed": false,
+   "color": "#e0a010",
+   "swatch": [
+    1600,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 50,
+   "name": "tire",
+   "panel": "top",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    1632,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 51,
+   "name": "body",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffc62e",
+   "swatch": [
+    1664,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 52,
+   "name": "stripe",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    1696,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 53,
+   "name": "window",
+   "panel": "all",
+   "fixed": false,
+   "color": "#9fe3ff",
+   "swatch": [
+    1728,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 54,
+   "name": "door",
+   "panel": "all",
+   "fixed": false,
+   "color": "#4fc3a1",
+   "swatch": [
+    1760,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 55,
+   "name": "mouth",
+   "panel": "all",
+   "fixed": false,
+   "color": "#8a3b2e",
+   "swatch": [
+    1792,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 56,
+   "name": "roof",
+   "panel": "all",
+   "fixed": false,
+   "color": "#fff3c9",
+   "swatch": [
+    1824,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 57,
+   "name": "sign",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    1856,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 58,
+   "name": "bumper",
+   "panel": "all",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1888,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 59,
+   "name": "light",
+   "panel": "all",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    64,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 60,
+   "name": "pupil",
+   "panel": "all",
+   "fixed": true,
+   "color": "#1b1b22",
+   "swatch": [
+    96,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 61,
+   "name": "glint",
+   "panel": "all",
+   "fixed": true,
+   "color": "#ffffff",
+   "swatch": [
+    128,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 62,
+   "name": "taillight",
+   "panel": "all",
+   "fixed": false,
+   "color": "#e0304a",
+   "swatch": [
+    160,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 63,
+   "name": "fender",
+   "panel": "all",
+   "fixed": false,
+   "color": "#e0a010",
+   "swatch": [
+    192,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 64,
+   "name": "tire",
+   "panel": "all",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    224,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 65,
+   "name": "wheel",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff7043",
+   "swatch": [
+    256,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 66,
+   "name": "slot",
+   "panel": "all",
+   "fixed": true,
+   "color": "#23252c",
+   "swatch": [
+    288,
+    80,
+    32,
+    32
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "name": "left",
+   "label": "Left side",
+   "rect": [
+    65.2,
+    360.1,
+    934.4,
+    397.8
+   ]
+  },
+  {
+   "name": "right",
+   "label": "Right side",
+   "rect": [
+    1048.4,
+    360.1,
+    934.4,
+    397.8
+   ]
+  },
+  {
+   "name": "front",
+   "label": "Front",
+   "rect": [
+    1124.2,
+    1030.2,
+    367.0,
+    397.8
+   ]
+  },
+  {
+   "name": "back",
+   "label": "Back",
+   "rect": [
+    1590.6,
+    1030.2,
+    367.0,
+    397.8
+   ]
+  },
+  {
+   "name": "top",
+   "label": "Top",
+   "rect": [
+    90.4,
+    1045.6,
+    934.4,
+    367.0
+   ]
+  }
+ ]
+}

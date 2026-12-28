@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coloring City: print sheets</title>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Pick a sheet to color</h1>
+      <p>Print on US Letter paper, landscape, at 100% scale ("Actual size"). Color it in, then <a href="scan.html">scan it</a>.</p>
+      <p id="status" role="status">Loading sheets…</p>
+    </div>
+    <nav>
+      <a href="index.html">Back to the city</a>
+      <button id="print-all" disabled>Print all</button>
+    </nav>
+  </header>
+  <main id="sheets"></main>
+  <dialog id="viewer" aria-labelledby="view-title">
+    <div class="bar">
+      <h2 id="view-title"></h2>
+      <span id="view-count"></span>
+      <button id="view-print">Print this sheet</button>
+      <button id="view-close" class="quiet">Close</button>
+    </div>
+    <canvas id="view-sheet" role="img"></canvas>
+    <div class="bar steps">
+      <button id="view-prev" class="quiet">Previous</button>
+      <button id="view-next" class="quiet">Next</button>
+    </div>
+  </dialog>
+  <div id="pages"></div>
+  <script type="module" src="/src/print/main.ts"></script>
+</body>
+</html>

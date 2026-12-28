@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8fd3f4">
+  <title>Coloring City</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 21v-6l5-2 3-6h11l4 6 3 2v6z' fill='%23ff5d5d' stroke='%23243' stroke-width='2'/%3E%3Ccircle cx='10' cy='22' r='4' fill='%23243'/%3E%3Ccircle cx='23' cy='22' r='4' fill='%23243'/%3E%3C/svg%3E">
+</head>
+<body class="city-page">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3M7 14h10v7H7z"/></symbol>
+    <symbol id="i-gallery" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2" y="7" width="13" height="11" rx="2"/><path d="m15 11 6-3v9l-6-3z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.5l5 5M22 9.5l-5 5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M20 15v5h-5M4 15v5h5"/></symbol>
+  </svg>
+
+  <canvas id="city" aria-label="Cartoon city. Drag to look around, click a vehicle to follow it." tabindex="0"></canvas>
+
+  <div id="ui" hidden>
+    <nav id="bar" aria-label="Coloring City">
+      <button type="button" id="btn-scan" class="btn main"><svg aria-hidden="true"><use href="#i-scan"/></svg><span>Scan</span></button>
+      <a href="print.html" class="btn" id="btn-print"><svg aria-hidden="true"><use href="#i-print"/></svg><span>Print sheets</span></a>
+      <button type="button" id="btn-gallery" class="btn"><svg aria-hidden="true"><use href="#i-gallery"/></svg><span>Gallery</span></button>
+      <button type="button" id="btn-camera" class="btn"><svg aria-hidden="true"><use href="#i-camera"/></svg><span id="camera-label">Look around</span></button>
+      <button type="button" id="btn-mute" class="btn" aria-pressed="false" aria-label="Mute sound"><svg aria-hidden="true"><use id="mute-icon" href="#i-sound"/></svg><span id="mute-label">Sound on</span></button>
+      <button type="button" id="btn-full" class="btn"><svg aria-hidden="true"><use href="#i-full"/></svg><span>Full screen</span></button>
+    </nav>
+
+    <p id="hint" class="panel" hidden>Print a sheet, color it in, then scan it to bring it to life.</p>
+
+    <details id="phone" class="panel" hidden>
+      <summary>Scan with your phone</summary>
+      <canvas id="phone-qr" role="img" aria-label="QR code that opens the scan page on a phone"></canvas>
+      <p id="phone-url"></p>
+      <p class="fine">Same Wi-Fi as this screen. If the phone warns about the connection, choose Advanced, then continue.</p>
+    </details>
+
+    <section id="follow" class="panel" aria-label="Vehicle you are following" hidden>
+      <div class="picture"><img id="follow-img" alt=""></div>
+      <div class="about">
+        <h2 id="follow-name"></h2>
+        <p id="follow-kind"></p>
+        <p id="follow-status" aria-live="polite"></p>
+      </div>
+      <button type="button" id="follow-close" class="btn icon" aria-label="Stop following">&#x2715;</button>
+    </section>
+  </div>
+
+  <dialog id="gallery" aria-labelledby="gallery-title">
+    <header>
+      <h2 id="gallery-title">Gallery</h2>
+      <span id="gallery-count"></span>
+      <button type="button" id="gallery-close" class="btn icon" aria-label="Close gallery">&#x2715;</button>
+    </header>
+    <p id="gallery-empty">Nothing here yet. Print a sheet, color it in and scan it.</p>
+    <ul id="gallery-grid"></ul>
+  </dialog>
+
+  <div id="scan-host"></div>
+  <div id="toast" role="status"></div>
+
+  <div id="loading">
+    <div class="road" aria-hidden="true"><svg viewBox="0 0 64 36"><path d="M4 26V17l9-3 6-10h20l9 10 11 3v9z"/><path class="glass" d="M18 14l5-7h7v7zM33 14V7h5l6 7z"/><circle cx="17" cy="27" r="6"/><circle cx="47" cy="27" r="6"/></svg></div>
+    <h1 id="loading-title">Coloring City</h1>
+    <p id="loading-text" role="status">Waking up the city</p>
+    <button type="button" id="loading-retry" class="btn main" hidden>Try again</button>
+  </div>
+  <noscript>Coloring City needs JavaScript.</noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

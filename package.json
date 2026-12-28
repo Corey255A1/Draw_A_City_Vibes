@@ -1,0 +1,33 @@
+{
+  "name": "coloring-city",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "assets": "flatpak run --filesystem=$PWD org.blender.Blender -b --factory-startup --python-exit-code 1 --python $PWD/tools/blender/build_assets.py -- --out $PWD/public/assets",
+    "test:e2e:scan": "playwright test -c e2e/scan.config.ts",
+    "assets:city": "flatpak run --filesystem=$PWD org.blender.Blender -b --factory-startup --python-exit-code 1 --python $PWD/tools/blender/city/build_city.py -- --out $PWD/public/assets/city"
+  },
+  "dependencies": {
+    "@babylonjs/core": "^9.40.0",
+    "@babylonjs/loaders": "^9.40.0",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^5.5.0",
+    "zxing-wasm": "^3.1.9"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "@types/qrcode": "^1.5.6",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

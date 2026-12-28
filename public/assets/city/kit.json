@@ -1,0 +1,399 @@
+{
+ "shop_bakery": {
+  "size": [
+   9.94,
+   8.5,
+   9.91
+  ],
+  "anchors": {}
+ },
+ "shop_toys": {
+  "size": [
+   11.0,
+   8.99,
+   9.76
+  ],
+  "anchors": {}
+ },
+ "shop_icecream": {
+  "size": [
+   9.2,
+   13.77,
+   9.56
+  ],
+  "anchors": {}
+ },
+ "diner": {
+  "size": [
+   11.76,
+   8.9,
+   9.1
+  ],
+  "anchors": {}
+ },
+ "house_a": {
+  "size": [
+   9.1,
+   8.7,
+   9.03
+  ],
+  "anchors": {}
+ },
+ "house_b": {
+  "size": [
+   8.43,
+   7.13,
+   8.91
+  ],
+  "anchors": {}
+ },
+ "apartments": {
+  "size": [
+   10.54,
+   17.55,
+   10.7
+  ],
+  "anchors": {}
+ },
+ "office_tall": {
+  "size": [
+   11.0,
+   24.68,
+   11.47
+  ],
+  "anchors": {
+   "helipad": [
+    0.0,
+    24.52,
+    0.0
+   ]
+  }
+ },
+ "hospital": {
+  "size": [
+   18.54,
+   11.1,
+   13.22
+  ],
+  "anchors": {
+   "helipad": [
+    -3.8,
+    9.22,
+    -1.4
+   ]
+  }
+ },
+ "fire_station": {
+  "size": [
+   11.82,
+   12.86,
+   9.92
+  ],
+  "anchors": {}
+ },
+ "warehouse": {
+  "size": [
+   19.25,
+   8.53,
+   12.63
+  ],
+  "anchors": {
+   "dock": [
+    0.0,
+    0.0,
+    6.6
+   ],
+   "crates": [
+    -2.9,
+    0.95,
+    4.3
+   ]
+  }
+ },
+ "school": {
+  "size": [
+   11.9,
+   10.9,
+   10.74
+  ],
+  "anchors": {}
+ },
+ "clock_tower": {
+  "size": [
+   8.0,
+   26.1,
+   8.0
+  ],
+  "anchors": {}
+ },
+ "terminal": {
+  "size": [
+   12.0,
+   8.35,
+   11.18
+  ],
+  "anchors": {}
+ },
+ "control_tower": {
+  "size": [
+   7.0,
+   19.62,
+   7.0
+  ],
+  "anchors": {}
+ },
+ "hangar": {
+  "size": [
+   11.84,
+   6.52,
+   11.29
+  ],
+  "anchors": {}
+ },
+ "windsock": {
+  "size": [
+   0.97,
+   4.96,
+   3.42
+  ],
+  "anchors": {}
+ },
+ "helipad": {
+  "size": [
+   10.0,
+   0.4,
+   10.0
+  ],
+  "anchors": {
+   "helipad": [
+    0.0,
+    0.24,
+    0.0
+   ]
+  }
+ },
+ "traffic_light": {
+  "size": [
+   3.97,
+   5.37,
+   0.68
+  ],
+  "anchors": {
+   "arm": [
+    3.2,
+    4.95,
+    0.0
+   ]
+  }
+ },
+ "street_lamp": {
+  "size": [
+   0.8,
+   4.75,
+   1.8
+  ],
+  "anchors": {
+   "light": [
+    0.0,
+    4.0,
+    1.15
+   ]
+  }
+ },
+ "bus_stop": {
+  "size": [
+   5.14,
+   3.8,
+   1.9
+  ],
+  "anchors": {
+   "wait": [
+    0.0,
+    0.15,
+    0.5
+   ]
+  }
+ },
+ "bench": {
+  "size": [
+   2.0,
+   1.02,
+   0.69
+  ],
+  "anchors": {
+   "sit": [
+    0.0,
+    0.5,
+    0.0
+   ]
+  }
+ },
+ "hydrant": {
+  "size": [
+   0.56,
+   0.98,
+   0.53
+  ],
+  "anchors": {}
+ },
+ "mailbox": {
+  "size": [
+   0.63,
+   1.27,
+   0.59
+  ],
+  "anchors": {}
+ },
+ "trash_bin": {
+  "size": [
+   0.72,
+   1.16,
+   0.7
+  ],
+  "anchors": {}
+ },
+ "fence": {
+  "size": [
+   2.4,
+   0.97,
+   0.12
+  ],
+  "anchors": {}
+ },
+ "planter": {
+  "size": [
+   1.79,
+   0.95,
+   0.74
+  ],
+  "anchors": {}
+ },
+ "crate": {
+  "size": [
+   0.98,
+   0.98,
+   0.98
+  ],
+  "anchors": {}
+ },
+ "cone": {
+  "size": [
+   0.6,
+   0.83,
+   0.6
+  ],
+  "anchors": {}
+ },
+ "billboard": {
+  "size": [
+   6.4,
+   6.7,
+   1.23
+  ],
+  "anchors": {}
+ },
+ "tree_round": {
+  "size": [
+   3.61,
+   4.97,
+   3.1
+  ],
+  "anchors": {}
+ },
+ "tree_tall": {
+  "size": [
+   2.4,
+   5.9,
+   2.4
+  ],
+  "anchors": {}
+ },
+ "tree_pine": {
+  "size": [
+   3.1,
+   5.2,
+   3.02
+  ],
+  "anchors": {}
+ },
+ "bush": {
+  "size": [
+   1.83,
+   0.95,
+   1.26
+  ],
+  "anchors": {}
+ },
+ "flowers": {
+  "size": [
+   0.91,
+   0.52,
+   0.91
+  ],
+  "anchors": {}
+ },
+ "rock": {
+  "size": [
+   1.83,
+   0.69,
+   1.13
+  ],
+  "anchors": {}
+ },
+ "fountain": {
+  "size": [
+   7.0,
+   4.1,
+   7.0
+  ],
+  "anchors": {}
+ },
+ "playground": {
+  "size": [
+   9.0,
+   4.25,
+   6.0
+  ],
+  "anchors": {}
+ },
+ "duck": {
+  "size": [
+   0.55,
+   0.58,
+   0.81
+  ],
+  "anchors": {}
+ },
+ "cloud_a": {
+  "size": [
+   9.35,
+   3.37,
+   5.0
+  ],
+  "anchors": {}
+ },
+ "cloud_b": {
+  "size": [
+   6.51,
+   2.74,
+   3.6
+  ],
+  "anchors": {}
+ },
+ "bird": {
+  "size": [
+   1.35,
+   0.16,
+   0.76
+  ],
+  "anchors": {}
+ },
+ "person": {
+  "size": [
+   0.72,
+   1.61,
+   0.54
+  ],
+  "anchors": {}
+ }
+}

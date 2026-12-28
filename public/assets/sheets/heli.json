@@ -1,0 +1,958 @@
+{
+ "id": "heli",
+ "version": 1,
+ "title": "Helicopter",
+ "texW": 2048,
+ "texH": 1531,
+ "regions": [
+  {
+   "id": 1,
+   "name": "body",
+   "panel": "left",
+   "fixed": false,
+   "color": "#36c28f",
+   "swatch": [
+    64,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 2,
+   "name": "stripe",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    96,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 3,
+   "name": "door",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    128,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 4,
+   "name": "window",
+   "panel": "left",
+   "fixed": false,
+   "color": "#b4ecff",
+   "swatch": [
+    160,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 5,
+   "name": "boom",
+   "panel": "left",
+   "fixed": false,
+   "color": "#2a9d78",
+   "swatch": [
+    192,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 6,
+   "name": "fin",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    224,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 7,
+   "name": "mast",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    256,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 8,
+   "name": "metal",
+   "panel": "left",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    288,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 9,
+   "name": "light",
+   "panel": "left",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    320,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 10,
+   "name": "skid",
+   "panel": "left",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    352,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 11,
+   "name": "hub",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    384,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 12,
+   "name": "blade",
+   "panel": "left",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    416,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 13,
+   "name": "body",
+   "panel": "right",
+   "fixed": false,
+   "color": "#36c28f",
+   "swatch": [
+    448,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 14,
+   "name": "stripe",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    480,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 15,
+   "name": "door",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    512,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 16,
+   "name": "window",
+   "panel": "right",
+   "fixed": false,
+   "color": "#b4ecff",
+   "swatch": [
+    544,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 17,
+   "name": "boom",
+   "panel": "right",
+   "fixed": false,
+   "color": "#2a9d78",
+   "swatch": [
+    576,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 18,
+   "name": "fin",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    608,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 19,
+   "name": "mast",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    640,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 20,
+   "name": "metal",
+   "panel": "right",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    672,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 21,
+   "name": "light",
+   "panel": "right",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    704,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 22,
+   "name": "skid",
+   "panel": "right",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    736,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 23,
+   "name": "hub",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    768,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 24,
+   "name": "blade",
+   "panel": "right",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    800,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 25,
+   "name": "body",
+   "panel": "front",
+   "fixed": false,
+   "color": "#36c28f",
+   "swatch": [
+    832,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 26,
+   "name": "stripe",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    864,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 27,
+   "name": "window",
+   "panel": "front",
+   "fixed": false,
+   "color": "#b4ecff",
+   "swatch": [
+    896,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 28,
+   "name": "mouth",
+   "panel": "front",
+   "fixed": false,
+   "color": "#7a2740",
+   "swatch": [
+    928,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 29,
+   "name": "mast",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    960,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 30,
+   "name": "metal",
+   "panel": "front",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    992,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 31,
+   "name": "light",
+   "panel": "front",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    1024,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 32,
+   "name": "pupil",
+   "panel": "front",
+   "fixed": true,
+   "color": "#1b1b22",
+   "swatch": [
+    1056,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 33,
+   "name": "glint",
+   "panel": "front",
+   "fixed": true,
+   "color": "#ffffff",
+   "swatch": [
+    1088,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 34,
+   "name": "skid",
+   "panel": "front",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1120,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 35,
+   "name": "hub",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    1152,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 36,
+   "name": "blade",
+   "panel": "front",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    1184,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 37,
+   "name": "body",
+   "panel": "back",
+   "fixed": false,
+   "color": "#36c28f",
+   "swatch": [
+    1216,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 38,
+   "name": "stripe",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    1248,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 39,
+   "name": "boom",
+   "panel": "back",
+   "fixed": false,
+   "color": "#2a9d78",
+   "swatch": [
+    1280,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 40,
+   "name": "fin",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    1312,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 41,
+   "name": "mast",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    1344,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 42,
+   "name": "metal",
+   "panel": "back",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    1376,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 43,
+   "name": "skid",
+   "panel": "back",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1408,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 44,
+   "name": "hub",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    1440,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 45,
+   "name": "blade",
+   "panel": "back",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    1472,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 46,
+   "name": "body",
+   "panel": "top",
+   "fixed": false,
+   "color": "#36c28f",
+   "swatch": [
+    1504,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 47,
+   "name": "stripe",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    1536,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 48,
+   "name": "boom",
+   "panel": "top",
+   "fixed": false,
+   "color": "#2a9d78",
+   "swatch": [
+    1568,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 49,
+   "name": "fin",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    1600,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 50,
+   "name": "mast",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    1632,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 51,
+   "name": "light",
+   "panel": "top",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    1664,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 52,
+   "name": "skid",
+   "panel": "top",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1696,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 53,
+   "name": "hub",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    1728,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 54,
+   "name": "blade",
+   "panel": "top",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    1760,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 55,
+   "name": "body",
+   "panel": "all",
+   "fixed": false,
+   "color": "#36c28f",
+   "swatch": [
+    1792,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 56,
+   "name": "stripe",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    1824,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 57,
+   "name": "door",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    1856,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 58,
+   "name": "window",
+   "panel": "all",
+   "fixed": false,
+   "color": "#b4ecff",
+   "swatch": [
+    1888,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 59,
+   "name": "mouth",
+   "panel": "all",
+   "fixed": false,
+   "color": "#7a2740",
+   "swatch": [
+    64,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 60,
+   "name": "boom",
+   "panel": "all",
+   "fixed": false,
+   "color": "#2a9d78",
+   "swatch": [
+    96,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 61,
+   "name": "fin",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    128,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 62,
+   "name": "mast",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff7f50",
+   "swatch": [
+    160,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 63,
+   "name": "metal",
+   "panel": "all",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    192,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 64,
+   "name": "light",
+   "panel": "all",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    224,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 65,
+   "name": "pupil",
+   "panel": "all",
+   "fixed": true,
+   "color": "#1b1b22",
+   "swatch": [
+    256,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 66,
+   "name": "glint",
+   "panel": "all",
+   "fixed": true,
+   "color": "#ffffff",
+   "swatch": [
+    288,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 67,
+   "name": "skid",
+   "panel": "all",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    320,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 68,
+   "name": "hub",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffe066",
+   "swatch": [
+    352,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 69,
+   "name": "blade",
+   "panel": "all",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    384,
+    80,
+    32,
+    32
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "name": "left",
+   "label": "Left side",
+   "rect": [
+    100.1,
+    322.0,
+    864.5,
+    474.1
+   ]
+  },
+  {
+   "name": "right",
+   "label": "Right side",
+   "rect": [
+    1083.4,
+    322.0,
+    864.5,
+    474.1
+   ]
+  },
+  {
+   "name": "front",
+   "label": "Front",
+   "rect": [
+    992.5,
+    992.0,
+    470.7,
+    474.1
+   ]
+  },
+  {
+   "name": "back",
+   "label": "Back",
+   "rect": [
+    1512.1,
+    992.0,
+    470.7,
+    474.1
+   ]
+  },
+  {
+   "name": "top",
+   "label": "Top",
+   "rect": [
+    65.2,
+    1069.8,
+    878.4,
+    318.5
+   ]
+  }
+ ]
+}

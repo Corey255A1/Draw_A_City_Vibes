@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#8fd3f4">
+  <title>Scan a sheet - Coloring City</title>
+  <link rel="icon" href="data:,">
+</head>
+<body class="scan-page">
+  <div id="scan-host"></div>
+  <main id="message" hidden>
+    <h1 id="message-title"></h1>
+    <p id="message-text" role="status"></p>
+    <button type="button" id="message-action" class="btn main"></button>
+    <a id="message-city" class="btn" href="index.html" hidden>Open the city</a>
+  </main>
+  <noscript>Coloring City needs JavaScript.</noscript>
+  <script type="module" src="/src/scanPage.ts"></script>
+</body>
+</html>

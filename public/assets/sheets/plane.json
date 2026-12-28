@@ -1,0 +1,1166 @@
+{
+ "id": "plane",
+ "version": 1,
+ "title": "Airplane",
+ "texW": 2048,
+ "texH": 1531,
+ "regions": [
+  {
+   "id": 1,
+   "name": "body",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    64,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 2,
+   "name": "belly",
+   "panel": "left",
+   "fixed": false,
+   "color": "#fff3dc",
+   "swatch": [
+    96,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 3,
+   "name": "window",
+   "panel": "left",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    128,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 4,
+   "name": "cockpit",
+   "panel": "left",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    160,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 5,
+   "name": "nose",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    192,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 6,
+   "name": "wing",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    224,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 7,
+   "name": "wing tip",
+   "panel": "left",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    256,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 8,
+   "name": "tail",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    288,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 9,
+   "name": "fin",
+   "panel": "left",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    320,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 10,
+   "name": "light",
+   "panel": "left",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    352,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 11,
+   "name": "gear",
+   "panel": "left",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    384,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 12,
+   "name": "tire",
+   "panel": "left",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    416,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 13,
+   "name": "wheel",
+   "panel": "left",
+   "fixed": false,
+   "color": "#f4f6fb",
+   "swatch": [
+    448,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 14,
+   "name": "slot",
+   "panel": "left",
+   "fixed": true,
+   "color": "#23252c",
+   "swatch": [
+    480,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 15,
+   "name": "spinner",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    512,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 16,
+   "name": "blade",
+   "panel": "left",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    544,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 17,
+   "name": "body",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    576,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 18,
+   "name": "belly",
+   "panel": "right",
+   "fixed": false,
+   "color": "#fff3dc",
+   "swatch": [
+    608,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 19,
+   "name": "window",
+   "panel": "right",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    640,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 20,
+   "name": "cockpit",
+   "panel": "right",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    672,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 21,
+   "name": "nose",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    704,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 22,
+   "name": "wing",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    736,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 23,
+   "name": "wing tip",
+   "panel": "right",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    768,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 24,
+   "name": "tail",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    800,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 25,
+   "name": "fin",
+   "panel": "right",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    832,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 26,
+   "name": "light",
+   "panel": "right",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    864,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 27,
+   "name": "gear",
+   "panel": "right",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    896,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 28,
+   "name": "tire",
+   "panel": "right",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    928,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 29,
+   "name": "wheel",
+   "panel": "right",
+   "fixed": false,
+   "color": "#f4f6fb",
+   "swatch": [
+    960,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 30,
+   "name": "slot",
+   "panel": "right",
+   "fixed": true,
+   "color": "#23252c",
+   "swatch": [
+    992,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 31,
+   "name": "spinner",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    1024,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 32,
+   "name": "blade",
+   "panel": "right",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    1056,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 33,
+   "name": "body",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    1088,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 34,
+   "name": "cockpit",
+   "panel": "front",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    1120,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 35,
+   "name": "nose",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    1152,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 36,
+   "name": "mouth",
+   "panel": "front",
+   "fixed": false,
+   "color": "#7a2740",
+   "swatch": [
+    1184,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 37,
+   "name": "wing",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    1216,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 38,
+   "name": "wing tip",
+   "panel": "front",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    1248,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 39,
+   "name": "tail",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    1280,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 40,
+   "name": "fin",
+   "panel": "front",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    1312,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 41,
+   "name": "light",
+   "panel": "front",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    1344,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 42,
+   "name": "pupil",
+   "panel": "front",
+   "fixed": true,
+   "color": "#1b1b22",
+   "swatch": [
+    1376,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 43,
+   "name": "glint",
+   "panel": "front",
+   "fixed": true,
+   "color": "#ffffff",
+   "swatch": [
+    1408,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 44,
+   "name": "gear",
+   "panel": "front",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1440,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 45,
+   "name": "tire",
+   "panel": "front",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    1472,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 46,
+   "name": "spinner",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    1504,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 47,
+   "name": "body",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    1536,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 48,
+   "name": "cockpit",
+   "panel": "back",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    1568,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 49,
+   "name": "wing",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    1600,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 50,
+   "name": "wing tip",
+   "panel": "back",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    1632,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 51,
+   "name": "tail",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    1664,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 52,
+   "name": "fin",
+   "panel": "back",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    1696,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 53,
+   "name": "light",
+   "panel": "back",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    1728,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 54,
+   "name": "gear",
+   "panel": "back",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    1760,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 55,
+   "name": "tire",
+   "panel": "back",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    1792,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 56,
+   "name": "body",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    1824,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 57,
+   "name": "cockpit",
+   "panel": "top",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    1856,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 58,
+   "name": "nose",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    1888,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 59,
+   "name": "wing",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    64,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 60,
+   "name": "wing tip",
+   "panel": "top",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    96,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 61,
+   "name": "tail",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    128,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 62,
+   "name": "fin",
+   "panel": "top",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    160,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 63,
+   "name": "light",
+   "panel": "top",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    192,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 64,
+   "name": "tire",
+   "panel": "top",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    224,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 65,
+   "name": "spinner",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    256,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 66,
+   "name": "blade",
+   "panel": "top",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    288,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 67,
+   "name": "body",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    320,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 68,
+   "name": "belly",
+   "panel": "all",
+   "fixed": false,
+   "color": "#fff3dc",
+   "swatch": [
+    352,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 69,
+   "name": "window",
+   "panel": "all",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    384,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 70,
+   "name": "cockpit",
+   "panel": "all",
+   "fixed": false,
+   "color": "#a6e8ff",
+   "swatch": [
+    416,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 71,
+   "name": "nose",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    448,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 72,
+   "name": "mouth",
+   "panel": "all",
+   "fixed": false,
+   "color": "#7a2740",
+   "swatch": [
+    480,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 73,
+   "name": "wing",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    512,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 74,
+   "name": "wing tip",
+   "panel": "all",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    544,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 75,
+   "name": "tail",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffd04a",
+   "swatch": [
+    576,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 76,
+   "name": "fin",
+   "panel": "all",
+   "fixed": false,
+   "color": "#38b6ff",
+   "swatch": [
+    608,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 77,
+   "name": "light",
+   "panel": "all",
+   "fixed": false,
+   "color": "#fffbe6",
+   "swatch": [
+    640,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 78,
+   "name": "pupil",
+   "panel": "all",
+   "fixed": true,
+   "color": "#1b1b22",
+   "swatch": [
+    672,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 79,
+   "name": "glint",
+   "panel": "all",
+   "fixed": true,
+   "color": "#ffffff",
+   "swatch": [
+    704,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 80,
+   "name": "gear",
+   "panel": "all",
+   "fixed": false,
+   "color": "#d5dbe6",
+   "swatch": [
+    736,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 81,
+   "name": "tire",
+   "panel": "all",
+   "fixed": true,
+   "color": "#3a3d46",
+   "swatch": [
+    768,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 82,
+   "name": "wheel",
+   "panel": "all",
+   "fixed": false,
+   "color": "#f4f6fb",
+   "swatch": [
+    800,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 83,
+   "name": "slot",
+   "panel": "all",
+   "fixed": true,
+   "color": "#23252c",
+   "swatch": [
+    832,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 84,
+   "name": "spinner",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff6b5e",
+   "swatch": [
+    864,
+    80,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 85,
+   "name": "blade",
+   "panel": "all",
+   "fixed": true,
+   "color": "#50545f",
+   "swatch": [
+    896,
+    80,
+    32,
+    32
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "name": "left",
+   "label": "Left side",
+   "rect": [
+    138.3,
+    268.8,
+    788.2,
+    357.1
+   ]
+  },
+  {
+   "name": "right",
+   "label": "Right side",
+   "rect": [
+    1121.5,
+    268.8,
+    788.2,
+    357.1
+   ]
+  },
+  {
+   "name": "front",
+   "label": "Front",
+   "rect": [
+    1160.2,
+    715.5,
+    736.6,
+    357.1
+   ]
+  },
+  {
+   "name": "back",
+   "label": "Back",
+   "rect": [
+    1160.2,
+    1162.2,
+    736.6,
+    357.1
+   ]
+  },
+  {
+   "name": "top",
+   "label": "Top",
+   "rect": [
+    151.1,
+    749.1,
+    788.2,
+    736.6
+   ]
+  }
+ ]
+}

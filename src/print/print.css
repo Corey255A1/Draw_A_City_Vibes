@@ -1,0 +1,39 @@
+:root { font-family: ui-rounded, "Baloo 2", "Nunito", system-ui, sans-serif; color: #21314d; background: #d9f1ff; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px clamp(16px, 4vw, 48px) 48px; }
+header { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 32px; margin-bottom: 24px; }
+header > div { flex: 1 1 320px; }
+h1 { margin: 0 0 4px; font-size: clamp(28px, 5vw, 42px); line-height: 1.1; }
+p { margin: 0; line-height: 1.5; max-width: 62ch; }
+button { font: inherit; font-weight: 700; min-height: 44px; padding: 8px 22px; border: 0; border-radius: 12px; background: #e8472b; color: #fff; cursor: pointer; }
+button:hover { background: #cb3719; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 3px solid #21314d; outline-offset: 3px; }
+#status { min-height: 1.5em; margin-top: 8px; font-weight: 600; }
+#sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+article { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
+article .view { grid-column: 1 / -1; padding: 0; background: none; border-radius: 6px; cursor: zoom-in; }
+article .view:hover canvas { box-shadow: 0 4px 18px rgb(33 49 77 / .35); }
+article canvas { width: 100%; height: auto; display: block; background: #fff; border-radius: 6px; box-shadow: 0 2px 10px rgb(33 49 77 / .18); }
+article h2 { margin: 0; font-size: 20px; }
+nav { display: flex; align-items: center; gap: 20px; }
+nav a { color: inherit; font-weight: 700; }
+#viewer { width: min(96vw, calc((100dvh - 190px) * 1.294 + 40px)); max-width: none; max-height: 96dvh; padding: 16px 20px; border: 0; border-radius: 16px; background: #d9f1ff; color: inherit; }
+#viewer::backdrop { background: rgb(33 49 77 / .7); }
+#viewer canvas { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.bar h2 { margin: 0; font-size: 24px; }
+#view-count { margin-right: auto; }
+.steps { justify-content: center; margin: 12px 0 0; }
+.quiet { background: #2f4272; }
+.quiet:hover { background: #21314d; }
+#pages { display: none; }
+
+@page { size: letter landscape; margin: 0; }
+@media print {
+  :root, body { background: #fff; margin: 0; padding: 0; }
+  header, #sheets, #viewer, #viewer::backdrop { display: none; }
+  #pages { display: block; }
+  #pages img { display: block; width: 279.4mm; height: 215.8mm; break-after: page; }
+  #pages img:last-child { break-after: auto; }
+}

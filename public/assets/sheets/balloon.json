@@ -1,0 +1,802 @@
+{
+ "id": "balloon",
+ "version": 1,
+ "title": "Hot Air Balloon",
+ "texW": 2048,
+ "texH": 1531,
+ "regions": [
+  {
+   "id": 1,
+   "name": "red stripe",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff5d5d",
+   "swatch": [
+    64,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 2,
+   "name": "yellow stripe",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffd447",
+   "swatch": [
+    96,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 3,
+   "name": "band",
+   "panel": "left",
+   "fixed": false,
+   "color": "#fff6df",
+   "swatch": [
+    128,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 4,
+   "name": "skirt",
+   "panel": "left",
+   "fixed": false,
+   "color": "#4aa8ff",
+   "swatch": [
+    160,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 5,
+   "name": "spot",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ff5d8f",
+   "swatch": [
+    192,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 6,
+   "name": "basket",
+   "panel": "left",
+   "fixed": false,
+   "color": "#c98a4b",
+   "swatch": [
+    224,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 7,
+   "name": "flower",
+   "panel": "left",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    256,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 8,
+   "name": "rim",
+   "panel": "left",
+   "fixed": false,
+   "color": "#8f5a2d",
+   "swatch": [
+    288,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 9,
+   "name": "metal",
+   "panel": "left",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    320,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 10,
+   "name": "rope",
+   "panel": "left",
+   "fixed": true,
+   "color": "#8a6a45",
+   "swatch": [
+    352,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 11,
+   "name": "red stripe",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff5d5d",
+   "swatch": [
+    384,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 12,
+   "name": "yellow stripe",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffd447",
+   "swatch": [
+    416,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 13,
+   "name": "band",
+   "panel": "right",
+   "fixed": false,
+   "color": "#fff6df",
+   "swatch": [
+    448,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 14,
+   "name": "skirt",
+   "panel": "right",
+   "fixed": false,
+   "color": "#4aa8ff",
+   "swatch": [
+    480,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 15,
+   "name": "spot",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ff5d8f",
+   "swatch": [
+    512,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 16,
+   "name": "basket",
+   "panel": "right",
+   "fixed": false,
+   "color": "#c98a4b",
+   "swatch": [
+    544,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 17,
+   "name": "flower",
+   "panel": "right",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    576,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 18,
+   "name": "rim",
+   "panel": "right",
+   "fixed": false,
+   "color": "#8f5a2d",
+   "swatch": [
+    608,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 19,
+   "name": "metal",
+   "panel": "right",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    640,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 20,
+   "name": "rope",
+   "panel": "right",
+   "fixed": true,
+   "color": "#8a6a45",
+   "swatch": [
+    672,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 21,
+   "name": "red stripe",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ff5d5d",
+   "swatch": [
+    704,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 22,
+   "name": "yellow stripe",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffd447",
+   "swatch": [
+    736,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 23,
+   "name": "band",
+   "panel": "front",
+   "fixed": false,
+   "color": "#fff6df",
+   "swatch": [
+    768,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 24,
+   "name": "skirt",
+   "panel": "front",
+   "fixed": false,
+   "color": "#4aa8ff",
+   "swatch": [
+    800,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 25,
+   "name": "spot",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ff5d8f",
+   "swatch": [
+    832,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 26,
+   "name": "basket",
+   "panel": "front",
+   "fixed": false,
+   "color": "#c98a4b",
+   "swatch": [
+    864,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 27,
+   "name": "flower",
+   "panel": "front",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    896,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 28,
+   "name": "rim",
+   "panel": "front",
+   "fixed": false,
+   "color": "#8f5a2d",
+   "swatch": [
+    928,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 29,
+   "name": "metal",
+   "panel": "front",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    960,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 30,
+   "name": "rope",
+   "panel": "front",
+   "fixed": true,
+   "color": "#8a6a45",
+   "swatch": [
+    992,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 31,
+   "name": "red stripe",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ff5d5d",
+   "swatch": [
+    1024,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 32,
+   "name": "yellow stripe",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ffd447",
+   "swatch": [
+    1056,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 33,
+   "name": "band",
+   "panel": "back",
+   "fixed": false,
+   "color": "#fff6df",
+   "swatch": [
+    1088,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 34,
+   "name": "skirt",
+   "panel": "back",
+   "fixed": false,
+   "color": "#4aa8ff",
+   "swatch": [
+    1120,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 35,
+   "name": "spot",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ff5d8f",
+   "swatch": [
+    1152,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 36,
+   "name": "basket",
+   "panel": "back",
+   "fixed": false,
+   "color": "#c98a4b",
+   "swatch": [
+    1184,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 37,
+   "name": "flower",
+   "panel": "back",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    1216,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 38,
+   "name": "rim",
+   "panel": "back",
+   "fixed": false,
+   "color": "#8f5a2d",
+   "swatch": [
+    1248,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 39,
+   "name": "metal",
+   "panel": "back",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    1280,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 40,
+   "name": "rope",
+   "panel": "back",
+   "fixed": true,
+   "color": "#8a6a45",
+   "swatch": [
+    1312,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 41,
+   "name": "red stripe",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ff5d5d",
+   "swatch": [
+    1344,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 42,
+   "name": "yellow stripe",
+   "panel": "top",
+   "fixed": false,
+   "color": "#ffd447",
+   "swatch": [
+    1376,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 43,
+   "name": "band",
+   "panel": "top",
+   "fixed": false,
+   "color": "#fff6df",
+   "swatch": [
+    1408,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 44,
+   "name": "crown",
+   "panel": "top",
+   "fixed": false,
+   "color": "#4aa8ff",
+   "swatch": [
+    1440,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 45,
+   "name": "red stripe",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff5d5d",
+   "swatch": [
+    1472,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 46,
+   "name": "yellow stripe",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffd447",
+   "swatch": [
+    1504,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 47,
+   "name": "band",
+   "panel": "all",
+   "fixed": false,
+   "color": "#fff6df",
+   "swatch": [
+    1536,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 48,
+   "name": "skirt",
+   "panel": "all",
+   "fixed": false,
+   "color": "#4aa8ff",
+   "swatch": [
+    1568,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 49,
+   "name": "spot",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ff5d8f",
+   "swatch": [
+    1600,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 50,
+   "name": "crown",
+   "panel": "all",
+   "fixed": false,
+   "color": "#4aa8ff",
+   "swatch": [
+    1632,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 51,
+   "name": "basket",
+   "panel": "all",
+   "fixed": false,
+   "color": "#c98a4b",
+   "swatch": [
+    1664,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 52,
+   "name": "flower",
+   "panel": "all",
+   "fixed": false,
+   "color": "#ffffff",
+   "swatch": [
+    1696,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 53,
+   "name": "rim",
+   "panel": "all",
+   "fixed": false,
+   "color": "#8f5a2d",
+   "swatch": [
+    1728,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 54,
+   "name": "dark",
+   "panel": "all",
+   "fixed": true,
+   "color": "#2b2d36",
+   "swatch": [
+    1760,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 55,
+   "name": "metal",
+   "panel": "all",
+   "fixed": true,
+   "color": "#9aa3b2",
+   "swatch": [
+    1792,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 56,
+   "name": "rope",
+   "panel": "all",
+   "fixed": true,
+   "color": "#8a6a45",
+   "swatch": [
+    1824,
+    48,
+    32,
+    32
+   ]
+  },
+  {
+   "id": 57,
+   "name": "flame",
+   "panel": "all",
+   "fixed": true,
+   "color": "#ff9a2e",
+   "swatch": [
+    1856,
+    48,
+    32,
+    32
+   ]
+  }
+ ],
+ "panels": [
+  {
+   "name": "left",
+   "label": "Left side",
+   "rect": [
+    65.2,
+    296.9,
+    442.8,
+    605.9
+   ]
+  },
+  {
+   "name": "right",
+   "label": "Right side",
+   "rect": [
+    556.8,
+    296.9,
+    442.8,
+    605.9
+   ]
+  },
+  {
+   "name": "front",
+   "label": "Front",
+   "rect": [
+    1048.4,
+    296.9,
+    442.8,
+    605.9
+   ]
+  },
+  {
+   "name": "back",
+   "label": "Back",
+   "rect": [
+    1540.1,
+    296.9,
+    442.8,
+    605.9
+   ]
+  },
+  {
+   "name": "top",
+   "label": "Top",
+   "rect": [
+    802.6,
+    1048.5,
+    442.8,
+    442.8
+   ]
+  }
+ ]
+}
