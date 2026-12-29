@@ -79,6 +79,8 @@ Set these before `npm start`, for example `HTTPS_PORT=9443 npm start`.
 
 `npm run build` makes a `dist` folder that works on any static web host. Each device then keeps its own city, saved in that browser. The live camera needs the site to be on HTTPS. Vehicles can be driven on the same screen, but not from another phone.
 
+Pushing to `main` publishes this version to GitHub Pages (turn it on once: **Settings > Pages > Source: GitHub Actions**).
+
 ## Development
 
 | Command | What it does |
